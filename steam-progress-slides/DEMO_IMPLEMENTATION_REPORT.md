@@ -135,7 +135,7 @@ sudo sh /home/ubuntu/presentation-demo-upload-20261211-v1/rollback.sh
 - `SteamSelection`의 초기값과 clear 이후 기본값만 시연 경로에서 지정합니다. 사용자가 입력한 값은 화면 재진입 시 유지하고 새 로드·초기화에서는 요청한 기본값으로 복구합니다.
 - 프로필 주소를 자동 조회하거나 추천 세션을 자동 생성하지 않습니다. 기존 ‘게임 기록 가져오기’ 버튼으로 조회합니다.
 - 로컬 HTTPS 실제 iframe에서 기본값 표시·수정값 유지·재로드 기본값 복구·자동 조회 없음 확인 완료. [검증 결과](implementation/evidence/local-chrome-normal-steam-default.json).
-- 서버 업로드와 체크섬·릴리스 검증 완료. 관리자 설치 명령 실행 후 공개 입력란을 검증할 예정입니다.
+- 서버 업데이트 완료: `20261211-presentation-demo-v2`, 서비스 active 확인. 공개 웹슬라이드 내부에서 기본 주소 표시·직접 수정값 유지·재로드 시 기본값 복구·자동 조회 없음까지 확인했습니다. [공개 검증 증거](implementation/evidence/deployed-chrome-normal-steam-default.json). 일반 운영 Steam 입력 UI는 원본과 바이트가 동일합니다.
 
 ```powershell
 ssh -t -i "C:\Users\이학영\.ssh\pickle-vm484-kdy1.pem" vm484-kdy1@ssh.pcl.kr "sudo sh /home/ubuntu/presentation-demo-upload-20261211-v2/install-steam-default.sh"
