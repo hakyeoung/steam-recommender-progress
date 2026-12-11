@@ -1,0 +1,120 @@
+{
+  "at": "2026-12-11T01:15:36.660Z",
+  "requests": "GET only; no session, answers or feedback created",
+  "responses": [
+    {
+      "requested_url": "https://hakyeoung.github.io/steam-recommender-progress/",
+      "final_url": "https://hakyeoung.github.io/steam-recommender-progress/",
+      "status": 200,
+      "headers": {
+        "server": "GitHub.com",
+        "content-security-policy": null,
+        "content-security-policy-report-only": null,
+        "x-frame-options": null,
+        "permissions-policy": null,
+        "cross-origin-embedder-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "max-age=600"
+      },
+      "sha256": "e5b45c6d2660074a56ca4bb3414d90fb340057c0988eb57a313cffc5f0ed09fd",
+      "title": "Steam Recommender · 9월 진행 & 10월 계획",
+      "meta_csp": []
+    },
+    {
+      "requested_url": "https://hakyeoung.github.io/steam-recommender-progress/progress/",
+      "final_url": "https://hakyeoung.github.io/steam-recommender-progress/progress/",
+      "status": 200,
+      "headers": {
+        "server": "GitHub.com",
+        "content-security-policy": null,
+        "content-security-policy-report-only": null,
+        "x-frame-options": null,
+        "permissions-policy": null,
+        "cross-origin-embedder-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "max-age=600"
+      },
+      "sha256": "c82730f1fd977369a8f215e122708eed0a553354ac1cd9cf9ecf83f769bb8dd8",
+      "title": "취향을 설명하는 추천 · 개발 진행 보고",
+      "meta_csp": []
+    },
+    {
+      "requested_url": "https://game-recommend.pusan.dev/",
+      "final_url": "https://game-recommend.pusan.dev/",
+      "status": 200,
+      "headers": {
+        "server": "nginx/1.30.8",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "content-security-policy-report-only": null,
+        "x-frame-options": null,
+        "permissions-policy": null,
+        "cross-origin-embedder-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "access-control-allow-origin": null,
+        "strict-transport-security": "max-age=31536000",
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "sha256": "20d9483e78b6e93c86b20293d62a9739c9a4b9cce86449c4f6896a7b8d87a66f",
+      "title": "다음 한 판 · 로그라이크 추천",
+      "meta_csp": []
+    },
+    {
+      "requested_url": "https://game-recommend.pusan.dev/app.js",
+      "final_url": "https://game-recommend.pusan.dev/app.js",
+      "status": 200,
+      "headers": {
+        "server": "nginx/1.30.8",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "content-security-policy-report-only": null,
+        "x-frame-options": null,
+        "permissions-policy": null,
+        "cross-origin-embedder-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "access-control-allow-origin": null,
+        "strict-transport-security": "max-age=31536000",
+        "content-type": "text/javascript; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "sha256": "c1a7736f943c76d7059c58562ca3711f44b59f75cea650af12246e5327ab68e5",
+      "title": null,
+      "meta_csp": []
+    },
+    {
+      "requested_url": "https://game-recommend.pusan.dev/api/study/config",
+      "final_url": "https://game-recommend.pusan.dev/api/study/config",
+      "status": 200,
+      "headers": {
+        "server": "nginx/1.30.8",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "content-security-policy-report-only": null,
+        "x-frame-options": null,
+        "permissions-policy": null,
+        "cross-origin-embedder-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "access-control-allow-origin": null,
+        "strict-transport-security": "max-age=31536000",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "sha256": "7754915a6695f88d48965f698d7c4d8cf75af93534b8d5b3f47a3fdca9982972",
+      "title": null,
+      "meta_csp": [],
+      "response": {
+        "enabled": true,
+        "notice": "선택 동의: 익명 세션 번호, 선택한 참고 게임·신규 후보, 질문 순서·응답, 최종 추천 근거, 선택적 평가·오류 코드·소요 시간을 발표 및 문제 분석에 사용하며 30일 보관합니다. Steam 주소·인증 정보·전체 라이브러리·IP는 평가 기록에 저장하지 않습니다. 동의하지 않아도 추천을 이용할 수 있습니다. 추천 복구에 필요한 기본 세션은 별도로 저장됩니다. 의견에는 개인정보를 적지 말아 주세요."
+      }
+    }
+  ]
+}

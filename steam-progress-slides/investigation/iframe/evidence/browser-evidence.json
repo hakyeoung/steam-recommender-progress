@@ -1,0 +1,927 @@
+{
+  "at": "2026-12-11T01:15:40.161Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.58",
+    "revision": "@dddaafb376caed960222ec039fe068737c3bb2db",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.52"
+  },
+  "actual_live_cases": [
+    {
+      "parent": {
+        "url": "https://hakyeoung.github.io/steam-recommender-progress/",
+        "title": "1. 프로젝트 소개 · Steam Recommender",
+        "csp": [],
+        "secure": true
+      },
+      "child": "https://game-recommend.pusan.dev/",
+      "events": [
+        {
+          "phase": "live-root-parent",
+          "type": "service-response",
+          "url": "https://game-recommend.pusan.dev/",
+          "status": 200
+        },
+        {
+          "phase": "live-root-parent",
+          "type": "network-failure",
+          "error": "net::ERR_BLOCKED_BY_RESPONSE",
+          "blockedReason": "other"
+        },
+        {
+          "phase": "live-root-parent",
+          "type": "console",
+          "level": "error",
+          "text": "Framing 'https://game-recommend.pusan.dev/' violates the following Content Security Policy directive: \"frame-ancestors 'none'\". The request has been blocked.\n",
+          "url": null
+        }
+      ]
+    },
+    {
+      "parent": {
+        "url": "https://hakyeoung.github.io/steam-recommender-progress/progress/",
+        "title": "1. 프로젝트 소개 · Steam 개발 진행 보고",
+        "csp": [],
+        "secure": true
+      },
+      "child": "https://game-recommend.pusan.dev/",
+      "events": [
+        {
+          "phase": "live-progress-parent",
+          "type": "service-response",
+          "url": "https://game-recommend.pusan.dev/",
+          "status": 200
+        },
+        {
+          "phase": "live-progress-parent",
+          "type": "network-failure",
+          "error": "net::ERR_BLOCKED_BY_RESPONSE",
+          "blockedReason": "other"
+        },
+        {
+          "phase": "live-progress-parent",
+          "type": "console",
+          "level": "error",
+          "text": "Framing 'https://game-recommend.pusan.dev/' violates the following Content Security Policy directive: \"frame-ancestors 'none'\". The request has been blocked.\n",
+          "url": null
+        }
+      ]
+    }
+  ],
+  "client_policy_preview": {
+    "scope": "browser-only CSP replacement on child HTML, not a deployed change; all production non-GET APIs blocked",
+    "state": {
+      "url": "https://game-recommend.pusan.dev/",
+      "title": "다음 한 판 · 로그라이크 추천",
+      "text": "본문으로 이동\n↗ 다음 한 판\n초기 테스트\n1. 시작\n2. 선호 질문\n3. 추천 결과\n4. 피드백\n5. 완료\n\nFIND YOUR NEXT RUN\n\n다음 한 판, 어떤 경험을 원하나요?\n\n로그라이크·로그라이트 게임의 실제 조작, 주요 활동, 진행 방식을 살펴보고 지금의 취향과 연결해 드려요.\n\n몇 가지 질문으로 시작해요\n사용자 테스트 참여\n 익명 사용자 평가 기록 수집에 동의합니다 (선택)\n\n동의하지 않아도 추천을 이용할 수 있습니다. 동의한 익명 평가 기록만 발표·문제 분석에 사용하며 30일 보관합니다.\n\n수집·보관 항목 자세히\n태그 대신 검수한 게임플레이 특징을 바탕으로 추천합니다.\n최대 12개 질문에 답해요. 모르겠는 질문은 건너뛰어도 됩니다.\n언제든 현재 답변만으로 결과를 볼 수 있어요.\n결과를 살펴본 뒤 이 페이지에서 짧은 피드백을 남겨 주세요.\nSteam 기록으로 시작하기\n아는 게임으로 시작\n바로 추천 시작\n\nSteam 기록을 가져오거나 재미있게 플레이한 게임을 직접 선택해 보세요. 선택 없이 취향 질문부터 시작해도 괜찮아요.\n\n테스트 기록 안내\n\n선택 동의: 익명 세션 번호, 선택한 참고 게임·신규 후보, 질문 순서·응답, 최종 추천 근거, 선택적 평가·오류 코드·소요 시간을 발표 및 문제 분석에 사용하며 30일 보관합니다. Steam 주소·인증 정보·전체 라이브러리·IP는 평가 기록에 저장하지 않습니다. 동의하지 않아도 추천을 이용할 수 있습니다. 추천 복구에 필요한 기본 세션은 별도로 저장됩니다. 의견에는 개인정보를 적지 말아 주세요.\n\n새로고침 복구와 사용자 분리를 위한 기본 세션은 서버에 저장하며 복구 쿠키는 7일간 유효합니다. 동의 여부와 관계없이 추천을 이용할 수 있습니다. 동의한 익명 평가만 발표용 내보내기에 포함하고, 미선택 평가는 부정 평가로 처리하지 않습니다. 영상과 이미지는 기존 공식 Steam 자료를 사용합니다.\n\n태그보다 플레이 경험에 집중합니다. · 로그라이크·로그라이트 추천 MVP",
+      "storage": {
+        "session": true,
+        "local": true
+      }
+    },
+    "events": [
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/style.css",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/app.js",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/reference-selection.mjs",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/question-video.mjs",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/steam-selection.mjs",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/steam-profile-help.mjs",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/user-study.mjs",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/segment-player.mjs",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/api/study/config",
+        "status": 200
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "network-failure",
+        "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "blockedReason": "inspector"
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "console",
+        "level": "error",
+        "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+        "url": "https://game-recommend.pusan.dev/api/visit"
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "service-response",
+        "url": "https://game-recommend.pusan.dev/api/session",
+        "status": 401
+      },
+      {
+        "phase": "client-policy-preview",
+        "type": "console",
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 401 ()",
+        "url": "https://game-recommend.pusan.dev/api/session"
+      }
+    ],
+    "writes_blocked": [
+      {
+        "phase": "client-policy-preview",
+        "method": "POST",
+        "url": "https://game-recommend.pusan.dev/api/visit",
+        "reason": "production API blocked by inspection harness"
+      }
+    ]
+  },
+  "controlled_cookie_lab": {
+    "scope": "browser interception only; all lab responses are synthetic; no service API or configuration was changed",
+    "results": [
+      {
+        "kind": "iframe-cookie-lab",
+        "rows": [
+          {
+            "kind": "strict",
+            "sent": false
+          },
+          {
+            "kind": "none",
+            "sent": true
+          },
+          {
+            "kind": "chips",
+            "sent": true
+          }
+        ]
+      }
+    ],
+    "after_iframe_reload": {
+      "kind": "iframe-cookie-lab",
+      "rows": [
+        {
+          "kind": "strict",
+          "sent": false
+        },
+        {
+          "kind": "none",
+          "sent": true
+        },
+        {
+          "kind": "chips",
+          "sent": true
+        }
+      ]
+    },
+    "requested_third_party_restriction": {
+      "observed": [
+        {
+          "kind": "iframe-cookie-lab",
+          "rows": [
+            {
+              "kind": "strict",
+              "sent": false
+            },
+            {
+              "kind": "none",
+              "sent": true
+            },
+            {
+              "kind": "chips",
+              "sent": true
+            }
+          ]
+        }
+      ],
+      "restriction_effectiveness_verified": false,
+      "note": "None cookie also passed; this intercepted experiment does not prove effective third-party-cookie blocking"
+    },
+    "disallowed_parent": {
+      "parent": "https://untrusted.example/__iframe_analysis_only__.html",
+      "events": [
+        {
+          "phase": "lab-disallowed-parent",
+          "type": "console",
+          "level": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-p7PKYMNhWI1MDJfeCTf5xVh0GWwLKv1hrl0PLBn1aho='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. Note also that 'style-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked.",
+          "url": "https://untrusted.example/__iframe_analysis_only__.html"
+        },
+        {
+          "phase": "lab-disallowed-parent",
+          "type": "service-response",
+          "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/",
+          "status": 200
+        },
+        {
+          "phase": "lab-disallowed-parent",
+          "type": "network-failure",
+          "error": "net::ERR_BLOCKED_BY_RESPONSE",
+          "blockedReason": "other"
+        },
+        {
+          "phase": "lab-disallowed-parent",
+          "type": "console",
+          "level": "error",
+          "text": "Framing 'https://game-recommend.pusan.dev/' violates the following Content Security Policy directive: \"frame-ancestors https://hakyeoung.github.io\". The request has been blocked.\n",
+          "url": null
+        },
+        {
+          "phase": "lab-disallowed-parent",
+          "type": "network-failure",
+          "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector",
+          "blockedReason": "inspector"
+        },
+        {
+          "phase": "lab-disallowed-parent",
+          "type": "console",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+          "url": "https://untrusted.example/favicon.ico"
+        }
+      ]
+    },
+    "requests": [
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/strict",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/strict",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/none",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/none",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/chips",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/chips",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/strict",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/strict",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/none",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/none",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/chips",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-default",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/chips",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-cookie-restricted",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-restricted",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/strict",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-restricted",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/strict",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-restricted",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/none",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": []
+      },
+      {
+        "phase": "lab-cookie-restricted",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/none",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none"
+        ]
+      },
+      {
+        "phase": "lab-cookie-restricted",
+        "method": "POST",
+        "path": "/__iframe_analysis_only__/set/chips",
+        "origin": "https://game-recommend.pusan.dev",
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none"
+        ]
+      },
+      {
+        "phase": "lab-cookie-restricted",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/check/chips",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      },
+      {
+        "phase": "lab-disallowed-parent",
+        "method": "GET",
+        "path": "/__iframe_analysis_only__/",
+        "origin": null,
+        "fetchSite": null,
+        "cookie_names": [
+          "iframe_lab_none",
+          "iframe_lab_chips"
+        ]
+      }
+    ]
+  },
+  "prevented_requests": [
+    {
+      "phase": "client-policy-preview",
+      "method": "POST",
+      "url": "https://game-recommend.pusan.dev/api/visit",
+      "reason": "production API blocked by inspection harness"
+    },
+    {
+      "phase": "lab-cookie-default",
+      "method": "GET",
+      "url": "https://hakyeoung.github.io/favicon.ico",
+      "reason": "lab mode permits only synthetic browser responses"
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "method": "GET",
+      "url": "https://hakyeoung.github.io/favicon.ico",
+      "reason": "lab mode permits only synthetic browser responses"
+    },
+    {
+      "phase": "lab-disallowed-parent",
+      "method": "GET",
+      "url": "https://untrusted.example/favicon.ico",
+      "reason": "lab mode permits only synthetic browser responses"
+    }
+  ],
+  "forwarded_service_requests": [
+    {
+      "phase": "live-root-parent",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "phase": "live-progress-parent",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/style.css"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/app.js"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/reference-selection.mjs"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/question-video.mjs"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/steam-selection.mjs"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/user-study.mjs"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/steam-profile-help.mjs"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/segment-player.mjs"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/api/study/config"
+    },
+    {
+      "phase": "client-policy-preview",
+      "method": "GET",
+      "path": "/api/session"
+    }
+  ],
+  "production_mutations_forwarded": 0,
+  "events": [
+    {
+      "phase": "live-root-parent",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/",
+      "status": 200
+    },
+    {
+      "phase": "live-root-parent",
+      "type": "network-failure",
+      "error": "net::ERR_BLOCKED_BY_RESPONSE",
+      "blockedReason": "other"
+    },
+    {
+      "phase": "live-root-parent",
+      "type": "console",
+      "level": "error",
+      "text": "Framing 'https://game-recommend.pusan.dev/' violates the following Content Security Policy directive: \"frame-ancestors 'none'\". The request has been blocked.\n",
+      "url": null
+    },
+    {
+      "phase": "live-progress-parent",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/",
+      "status": 200
+    },
+    {
+      "phase": "live-progress-parent",
+      "type": "network-failure",
+      "error": "net::ERR_BLOCKED_BY_RESPONSE",
+      "blockedReason": "other"
+    },
+    {
+      "phase": "live-progress-parent",
+      "type": "console",
+      "level": "error",
+      "text": "Framing 'https://game-recommend.pusan.dev/' violates the following Content Security Policy directive: \"frame-ancestors 'none'\". The request has been blocked.\n",
+      "url": null
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/style.css",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/app.js",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/reference-selection.mjs",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/question-video.mjs",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/steam-selection.mjs",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/steam-profile-help.mjs",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/user-study.mjs",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/segment-player.mjs",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/api/study/config",
+      "status": 200
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "network-failure",
+      "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "blockedReason": "inspector"
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "console",
+      "level": "error",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "url": "https://game-recommend.pusan.dev/api/visit"
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/api/session",
+      "status": 401
+    },
+    {
+      "phase": "client-policy-preview",
+      "type": "console",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 ()",
+      "url": "https://game-recommend.pusan.dev/api/session"
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "console",
+      "level": "error",
+      "text": "Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-p7PKYMNhWI1MDJfeCTf5xVh0GWwLKv1hrl0PLBn1aho='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. Note also that 'style-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked.",
+      "url": "https://hakyeoung.github.io/steam-recommender-progress/__iframe_analysis_only__.html"
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/strict",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/strict",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "network-failure",
+      "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "blockedReason": "inspector"
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "console",
+      "level": "error",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "url": "https://hakyeoung.github.io/favicon.ico"
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/none",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/none",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/chips",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/chips",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/?resume=1",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/strict",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/strict",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/none",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/none",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/chips",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-default",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/chips",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "console",
+      "level": "error",
+      "text": "Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-p7PKYMNhWI1MDJfeCTf5xVh0GWwLKv1hrl0PLBn1aho='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. Note also that 'style-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked.",
+      "url": "https://hakyeoung.github.io/steam-recommender-progress/__iframe_analysis_only__.html"
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/strict",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "network-failure",
+      "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "blockedReason": "inspector"
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "console",
+      "level": "error",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "url": "https://hakyeoung.github.io/favicon.ico"
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/strict",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/none",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/none",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/set/chips",
+      "status": 200
+    },
+    {
+      "phase": "lab-cookie-restricted",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/check/chips",
+      "status": 200
+    },
+    {
+      "phase": "lab-disallowed-parent",
+      "type": "console",
+      "level": "error",
+      "text": "Applying inline style violates the following Content Security Policy directive 'default-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-p7PKYMNhWI1MDJfeCTf5xVh0GWwLKv1hrl0PLBn1aho='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. Note also that 'style-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked.",
+      "url": "https://untrusted.example/__iframe_analysis_only__.html"
+    },
+    {
+      "phase": "lab-disallowed-parent",
+      "type": "service-response",
+      "url": "https://game-recommend.pusan.dev/__iframe_analysis_only__/",
+      "status": 200
+    },
+    {
+      "phase": "lab-disallowed-parent",
+      "type": "network-failure",
+      "error": "net::ERR_BLOCKED_BY_RESPONSE",
+      "blockedReason": "other"
+    },
+    {
+      "phase": "lab-disallowed-parent",
+      "type": "console",
+      "level": "error",
+      "text": "Framing 'https://game-recommend.pusan.dev/' violates the following Content Security Policy directive: \"frame-ancestors https://hakyeoung.github.io\". The request has been blocked.\n",
+      "url": null
+    },
+    {
+      "phase": "lab-disallowed-parent",
+      "type": "network-failure",
+      "error": "net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "blockedReason": "inspector"
+    },
+    {
+      "phase": "lab-disallowed-parent",
+      "type": "console",
+      "level": "error",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+      "url": "https://untrusted.example/favicon.ico"
+    }
+  ]
+}

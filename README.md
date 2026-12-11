@@ -1,21 +1,19 @@
-# steam-recommender-progress
+# 다음 한 판 · 게임 추천 시스템 최종 발표
 
-최신 **게임 특징 추출 실험 개발 진행 보고(8장)**를 추가했습니다. 기존 6장 발표는 루트 경로에 보존했습니다.
+플레이 경험 중심 로그라이크·로그라이트 추천 시스템의 최종 구현과 실제 사용자 평가를 다루는 10장 웹 발표입니다.
 
-- 새 발표: https://hakyeoung.github.io/steam-recommender-progress/progress/
-- 검색 데모: https://hakyeoung.github.io/steam-recommender-progress/demo/
-- [실행·검증·배포 안내](./steam-progress-slides/PROGRESS.md)
+- 기존 발표 주소: https://hakyeoung.github.io/steam-recommender-progress/
+- 기존 진행 발표 주소: https://hakyeoung.github.io/steam-recommender-progress/progress/
+- 두 주소는 다음 기존 Pages 배포가 성공하면 같은 최종 발표를 제공합니다.
+- [실행·검증·배포 안내](steam-progress-slides/README.md)
+- [슬라이드별 발표자 설명](steam-progress-slides/PRESENTER_NOTES.md)
+- [최종 작업 보고](steam-progress-slides/FINAL_REPORT.md)
 
-Steam API 기반 개인 프로젝트의 9월 진행상황과 10월 계획을 담은 6장 웹 슬라이드입니다.
-
-React + Vite 앱은 [`steam-progress-slides/`](./steam-progress-slides/) 폴더에 분리되어 있습니다. [실행 및 GitHub Pages 배포 안내](./steam-progress-slides/README.md)를 확인하세요.
-
-```sh
+```powershell
 cd steam-progress-slides
-npm ci
-npm run dev
+npm.cmd ci
+npm.cmd run dev
 ```
 
-빌드는 같은 폴더에서 `npm run build`로 실행합니다. 저장소 루트에서 `git push origin main`한 뒤 GitHub의 **Settings → Pages → Source → GitHub Actions**를 선택하세요. 설정 전에 첫 실행이 실패했다면 Actions 탭의 **Deploy Steam slides to GitHub Pages → Run workflow**로 다시 실행합니다. 이후 push마다 자동 배포됩니다.
-
-배포 성공 후 제출할 URL: **https://hakyeoung.github.io/steam-recommender-progress/**
+기존 React + Vite 프로젝트와 GitHub Actions → GitHub Pages 배포를 그대로 사용합니다. 별도 환경·사이트·비밀 환경변수는 필요하지 않습니다.
+추천 서비스에 출처를 제한한 /presentation-demo/ 경로를 추가합니다. 추천 정책·게임 데이터·운영 UI는 재사용하고 시연 기록을 분리합니다. 구현·검증·배포 상태는 [시연 구현 보고](steam-progress-slides/DEMO_IMPLEMENTATION_REPORT.md)에 명시합니다.

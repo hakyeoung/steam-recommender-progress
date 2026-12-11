@@ -1,78 +1,71 @@
 import { useEffect, useRef, useState } from 'react';
-import { Icon, slides, slideComponents } from './slides.jsx';
-
+import { slides, slideComponents } from './slides.jsx';
+import { assetPath } from './data.mjs';
+import DemoPanel from './DemoPanel.jsx';
+import './demo.css';
+import presenterNotes from '../PRESENTER_NOTES.md?raw';
+const notesBySlide = presenterNotes.split(/^## \d+\.[^\n]*\n/gm).slice(1);
 function indexFromHash() {
-  const match = window.location.hash.match(/^#slide-([1-6])$/);
-  return match ? Number(match[1]) - 1 : 0;
+  const match = window.location.hash.match(/^#slide-(\d+)$/);
+  return match ? Math.max(0, Math.min(slides.length - 1, Number(match[1]) - 1)) : 0;
 }
-
 export default function App() {
   const [index, setIndex] = useState(indexFromHash);
-  const slideContainer = useRef(null);
-  const slide = slides[index];
-  const SlideContent = slideComponents[index];
-
-  function goTo(nextIndex) {
-    const target = Math.max(0, Math.min(slides.length - 1, nextIndex));
-    setIndex(target);
-    const hash = `#slide-${target + 1}`;
-    if (window.location.hash !== hash) window.location.hash = hash;
-  }
-
+  const [demoActive, setDemoActive] = useState(false);
+  const activeRef=useRef(false);activeRef.current=demoActive;
+  const [scale, setScale] = useState(1), [notes, setNotes] = useState(false);
+  const [image, setImage] = useState(null), [notice, setNotice] = useState('');
+  const stage = useRef(null), notesDialog = useRef(null), imageDialog = useRef(null);
+  const slide = slides[index], SlideContent = slideComponents[index];
+  const goTo = next => { if(activeRef.current)return; window.location.hash = `slide-${Math.max(0, Math.min(slides.length - 1, next)) + 1}`; };
+  const fullscreen = async () => {
+    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+    catch { setNotice('브라우저 메뉴에서 전체 화면을 선택해 주세요.'); }
+  };
   useEffect(() => {
-    function onHashChange() { setIndex(indexFromHash()); }
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const resize = () => { const el=stage.current, css=getComputedStyle(el); setScale(Math.min((el.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight))/1600,(el.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom))/900)); };
+    const observer = new ResizeObserver(resize); observer.observe(stage.current); resize();
+    const hash = () => {if(activeRef.current){window.location.hash='slide-3';return;}setIndex(indexFromHash());}; window.addEventListener('hashchange', hash);
+    return () => { observer.disconnect(); window.removeEventListener('hashchange', hash); };
   }, []);
-
+  useEffect(() => { document.title = `${index+1}. ${slide.title} · 다음 한 판 최종 발표`; setNotes(false); setImage(null); }, [index, slide.title]);
   useEffect(() => {
-    function onKeyDown(event) {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-      if ((event.key === ' ' || event.key === 'Enter') && event.target.closest('button, a')) return;
-      const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key);
-      const previous = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key);
-      if (next || previous || event.key === 'Home' || event.key === 'End') {
-        event.preventDefault();
-        goTo(event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : index + (next ? 1 : -1));
-      }
+    if (notes && !notesDialog.current.open) notesDialog.current.showModal();
+    if (!notes && notesDialog.current.open) notesDialog.current.close();
+  }, [notes]);
+  useEffect(() => {
+    if (image && !imageDialog.current.open) imageDialog.current.showModal();
+    if (!image && imageDialog.current.open) imageDialog.current.close();
+  }, [image]);
+  useEffect(() => {
+    function key(e) {
+      if(demoActive)return;
+      if (e.key === 'Escape') { setNotes(false); setImage(null); return; }
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('input,textarea,select,[contenteditable="true"]') || notes || image) return;
+      if (e.key.toLowerCase() === 'f') { e.preventDefault(); fullscreen(); return; }
+      if (e.key.toLowerCase() === 'n') { e.preventDefault(); setNotes(true); return; }
+      if (e.key === ' ' && e.target.closest('button,a')) return;
+      const next = ['ArrowRight','ArrowDown','PageDown',' '].includes(e.key), prev = ['ArrowLeft','ArrowUp','PageUp'].includes(e.key);
+      if (next || prev || e.key === 'Home' || e.key === 'End') { e.preventDefault(); goTo(e.key === 'Home' ? 0 : e.key === 'End' ? slides.length - 1 : index + (next ? 1 : -1)); }
     }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [index]);
-
-  useEffect(() => {
-    document.title = `${index + 1}. ${slides[index].title} · Steam Recommender`;
-    slideContainer.current?.scrollTo({ top: 0 });
-  }, [index]);
-
+    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key);
+  }, [index, notes, image, demoActive]);
   return <div className="app-shell">
-    <a className="skip-link" href="#presentation" onClick={(event) => { event.preventDefault(); document.getElementById('presentation')?.focus(); }}>슬라이드 본문으로 이동</a>
-    <aside className="sidebar">
-      <a className="brand" href="#slide-1" aria-label="Steam Recommender 첫 슬라이드"><div className="brand-mark"><Icon name="game" size={26} /></div><div>STEAM<span>RECOMMENDER</span></div></a>
-      <div className="sidebar-caption">PERSONAL PROJECT</div>
-      <nav className="slide-nav" aria-label="슬라이드 목차">
-        {slides.map((item, itemIndex) => <div className="nav-item" key={item.title}>
-          {(itemIndex === 1 || itemIndex === 4) && <div className="nav-group">{itemIndex === 1 ? '09 / 9월 진행상황' : '10 / 10월 계획'}</div>}
-          <button type="button" onClick={() => goTo(itemIndex)} className={`nav-button ${index === itemIndex ? 'active' : ''}`} aria-current={index === itemIndex ? 'step' : undefined} aria-label={`${itemIndex + 1}번 슬라이드: ${item.title}`}><Icon name={item.icon} size={18} /><span>{item.short}</span><span className="nav-number">{String(itemIndex + 1).padStart(2, '0')}</span></button>
-        </div>)}
-      </nav>
-      <div className="sidebar-footer"><span className="live-dot" /> SEPTEMBER → OCTOBER<p>실험하고, 연결하고, 개선하기.</p><span className="sidebar-tech">REACT + VITE / WEB SLIDES</span></div>
-    </aside>
-    <main id="presentation" className="presentation" tabIndex={-1}>
-      <header className="topbar"><span>PROJECT JOURNAL <span className="topbar-divider">/</span> 진행 보고</span><div className={`month-badge ${slide.month === 'october' ? 'october' : ''}`}><span className="tiny-dot" />{slide.month === 'october' ? '10월 계획' : slide.month === 'september' ? '9월 진행' : '9월 → 10월'}</div></header>
-      <div className="slide-scroll" ref={slideContainer}>
-        <section className={`slide slide-${index + 1}`} key={index} aria-labelledby="slide-title">
-          {index !== 0 && <div className="slide-heading"><div className="eyebrow">{slide.label}</div><h1 id="slide-title">{slide.title}</h1><p>{slide.description}</p></div>}
-          {index === 0 && <h2 id="slide-title" className="sr-only">프로젝트 소개: Steam 기반 개인 게임 추천 서비스</h2>}
-          <SlideContent />
+    <a className="skip-link" href="#presentation" onClick={e=>{e.preventDefault();document.getElementById('presentation').focus();}}>슬라이드 본문으로 이동</a>
+    <header className="app-header"><a href="#slide-1" className="brand" onClick={e=>{if(demoActive)e.preventDefault();}}><span>↗</span> 다음 한 판 <small>최종 발표</small></a><div className="header-actions"><button id="notes-toggle" disabled={demoActive} onClick={()=>setNotes(true)} aria-haspopup="dialog">발표 메모 <kbd>N</kbd></button><button id="fullscreen" onClick={fullscreen}>전체 화면 <kbd>F</kbd></button></div></header>
+    <main className="stage" ref={stage} id="presentation" tabIndex={-1}>
+      <div className="canvas-wrap" hidden={index===2} style={{width:1600*scale,height:900*scale}}>
+        <section className={`slide slide-${index+1} ${index===0||index===9?'dark':''}`} style={{transform:`scale(${scale})`}} aria-labelledby="slide-title" data-slide={index+1}>
+          {index!==0&&<header className="slide-heading"><div className="eyebrow">{String(index+1).padStart(2,'0')} / {slide.short}</div><h1 id="slide-title">{slide.title}</h1><p>{slide.subtitle}</p></header>}
+          <div className="slide-body"><SlideContent onImage={setImage}/></div>
+          <footer className="slide-source"><span>{slide.imageCredit || ''}</span><span>2026.12.11</span></footer>
         </section>
       </div>
-      <footer className="controls">
-        <div className="keyboard-hint"><kbd>←</kbd><kbd>→</kbd><span>슬라이드 이동</span></div>
-        <div className="pagination" aria-label="슬라이드 선택">{slides.map((item, itemIndex) => <button key={item.title} onClick={() => goTo(itemIndex)} className={index === itemIndex ? 'current' : ''} aria-label={`${itemIndex + 1}번 슬라이드로 이동: ${item.title}`} aria-current={index === itemIndex ? 'step' : undefined} />)}</div>
-        <div className="page-controls"><span className="page-count" role="status" aria-live="polite" aria-atomic="true"><strong>{String(index + 1).padStart(2, '0')}</strong><span> / 06</span><span className="sr-only"> {slide.title}</span></span><button className="arrow-button previous" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="이전 슬라이드"><Icon name="arrow" size={19} /></button><button className="arrow-button next" onClick={() => goTo(index + 1)} disabled={index === slides.length - 1} aria-label="다음 슬라이드"><Icon name="arrow" size={19} /></button></div>
-      </footer>
-      <div className="progress-track" aria-hidden="true"><div style={{ width: `${((index + 1) / slides.length) * 100}%` }} /></div>
+      <DemoPanel visible={index===2} active={demoActive} onActive={setDemoActive}/>
     </main>
+    <footer className="app-controls"><div className="keyboard-hint">← → 이동 <span>Home 처음 · End 마지막</span></div><nav className="pagination" aria-label="슬라이드 목차">{slides.map((s,i)=><button key={s.short} disabled={demoActive} className={i===index?'current':''} aria-current={i===index?'step':undefined} aria-label={`${i+1}. ${s.short}`} title={`${i+1}. ${s.short}`} onClick={()=>goTo(i)} />)}</nav><div className="page-controls"><span className="page-count" role="status" aria-live="polite">{String(index+1).padStart(2,'0')} <span>/ {slides.length}</span></span><button id="previous" disabled={demoActive||!index} aria-label="이전 슬라이드" onClick={()=>goTo(index-1)}>←</button><button id="next" disabled={demoActive||index===slides.length-1} aria-label="다음 슬라이드" onClick={()=>goTo(index+1)}>→</button></div></footer>
+    {notice&&<button className="notice" onClick={()=>setNotice('')}>{notice}</button>}
+    <dialog className="notes-dialog" ref={notesDialog} onCancel={()=>setNotes(false)} onClose={()=>setNotes(false)} aria-labelledby="notes-title"><div className="dialog-header"><h2 id="notes-title">{index+1}. {slide.short}</h2><button id="notes-close" onClick={()=>setNotes(false)} autoFocus>닫기 Esc</button></div><div className="notes-copy">{notesBySlide[index]?.trim()}</div></dialog>
+    <dialog className="image-dialog" ref={imageDialog} onCancel={()=>setImage(null)} onClose={()=>setImage(null)} aria-label="실제 서비스 화면 전체 이미지">{image&&<><div className="dialog-header"><h2>{image.label} · UI 검증 캡처</h2><button onClick={()=>setImage(null)} autoFocus>닫기 Esc</button></div><img src={assetPath(`media/${image.file}`)} alt={`${image.label} 캡처 전체 원본`} /></>}</dialog>
   </div>;
 }

@@ -1,113 +1,88 @@
-# Steam Recommender · 월간 진행 보고
+# 다음 한 판 · 최종 발표 (10장)
 
-Steam API 기반 개인 게임 추천 프로젝트의 **9월 진행상황과 10월 계획**을 담은 6장 웹 슬라이드입니다. React + Vite로 만들었으며 GitHub Pages에서 정적 사이트로 배포합니다.
+기존 웹 발표를 최종 추천 시스템과 사용자 평가 중심으로 교체했습니다. 평가 기준일은 2026년 12월 11일(KST)입니다.
 
-## 로컬 실행
+## 실행과 빌드
 
-Node.js 22.12 이상을 사용하세요. GitHub Actions에서는 Node.js 24를 사용합니다.
+Node.js 22.12 이상. 이 폴더에서 실행합니다. Windows에서는 npm.cmd, macOS/Linux에서는 npm을 사용합니다.
 
-저장소 루트에서:
-
-```sh
-cd steam-progress-slides
-npm ci
-npm run dev
+```powershell
+npm.cmd ci
+npm.cmd run dev
+npm.cmd test
+npm.cmd run build
+npm.cmd run test:browser
+npm.cmd run preview -- --host 127.0.0.1
 ```
 
-브라우저에서 터미널에 표시되는 주소를 여세요. 기본 주소는 `http://localhost:5173`입니다.
+개발 화면: http://localhost:5173/ 또는 http://localhost:5173/progress/
+빌드 미리보기: http://127.0.0.1:4173/ 또는 http://127.0.0.1:4173/progress/
+file:// 대신 HTTP 서버를 사용합니다. Node·프론트엔드 의존성·잠금 파일은 기존 설정을 유지합니다.
 
-프로덕션 빌드와 미리보기:
+## 발표 조작
 
-```sh
-npm run build
-npm run preview
-```
+- 방향키·PageUp/PageDown·Space·하단 버튼: 이동
+- Home/End: 처음/마지막
+- F·전체 화면 버튼: 전체 화면 진입/해제
+- N·발표 메모: 슬라이드별 설명과 주의사항
+- 화면 이미지 클릭: 캡처 전체 확대, Esc로 닫기
+- 하단 점: 원하는 슬라이드 선택, 현재/전체 번호 표시
+- #slide-1 ~ #slide-10: 직접 링크, 잘못된 범위는 유효한 장으로 보정
 
-빌드 결과는 `steam-progress-slides/dist/`에 생성됩니다. 미리보기 기본 주소는 `http://localhost:4173`입니다.
+시연 모드에서는 슬라이드 이동 키와 하단 이동 버튼이 잠깁니다. ‘시연 종료 · 발표로’로 해제하며 진행은 유지합니다. ‘새 시연 시작’은 시연 쿠키와 브라우저 저장소만 초기화합니다.
 
-`npm run build`는 `scripts/build.mjs`에서 이전 빌드 결과를 정리하고 Vite 빌드를 실행합니다. 일부 Windows/Node 환경에서 재귀 삭제가 중단되는 문제를 피하도록 일반 파일 삭제를 사용하며, 매번 `dist/`만 정리하므로 오래된 자산이 배포에 섞이지 않습니다.
+일반 장은 1600×900 캔버스를 화면 안에 비율 유지하여 배치합니다. 3장은 화면 크기에 맞는 서비스 영역을 최대한 확보합니다. 모바일도 같은 발표 구도를 축소 표시하므로 휴대전화에서 세부 문구를 읽을 때는 확대 이미지·발표 메모를 활용합니다.
 
-## GitHub Pages 배포 — push 후 필요한 설정
+## 발표 구성
 
-배포는 **GitHub Actions** 한 가지 방식으로 구성했습니다. 별도 `gh-pages` 브랜치, 추가 배포 패키지, 개인 토큰이 필요하지 않습니다.
+1. 프로젝트 소개
+2. 최종 추천 시스템과 응답 반영 구조
+3. 실제 서비스 시연 시작
+4. 서비스 이용 현황
+5. 사용자 경험 평가
+6. 질문 수와 경과 시간
+7. 추천 게임 평가
+8. 신규 게임 발견 사례
+9. 자유 의견 분석
+10. 결론과 향후 개선 방향
 
-1. 저장소 루트에서 커밋을 `main` 브랜치에 push합니다.
+[발표자 설명](PRESENTER_NOTES.md)에 핵심 메시지·그래프 해석·주의사항을 정리했습니다. 같은 파일을 화면의 발표 메모에도 사용해 내용이 어긋나지 않게 했습니다.
+[내용·화면·공식 이미지 출처](public/progress/sources.md)와 [이미지 해시 기록](public/media/assets-manifest.json)을 함께 제공합니다.
 
-   ```sh
-   git push origin main
-   ```
+이용 현황은 응답31·결과제공26·동의14·피드백8을 표시하고, 현재 정책 피드백7·추천확정9·게임평가15·신규발견2세션3건을 구분합니다.
+3장에서 ‘시연 모드 시작’을 누르면 /presentation-demo/의 실제 추천 UI를 iframe 내부에서 조작합니다. 추천 로직과 UI는 운영 릴리스를 재사용하고 기록은 별도 synthetic 저장소로 보냅니다. 새 탭은 연결 실패 시에만 제공하며 같은 시연 경로를 사용합니다. 6장의 질문 추가 선택 설명에는 기존 UI 캡처를 유지합니다.
 
-2. GitHub 저장소에서 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정합니다.
-3. **Actions** 탭에서 **Deploy Steam slides to GitHub Pages**를 선택합니다. 첫 push가 Pages 설정 전에 실패했다면 **Run workflow → main → Run workflow**로 다시 실행합니다.
-4. 실행이 성공하면 **Settings → Pages → Visit site** 또는 Actions 실행의 `github-pages` 환경 링크를 엽니다.
-5. 여섯 슬라이드와 이동 버튼을 확인하고 **웹사이트 URL 하나만 과제로 제출**합니다.
+## 검증
 
-현재 저장소(`hakyeoung/steam-recommender-progress`) 기준 예상 제출 URL:
+npm test는 원본 수치/인용 대조, 표본 구분, 공식 이미지·캡처 SHA256, 10장 설명과 이전 발표 제거를 확인합니다. 원본 집계 TXT 두 파일이 없는 체크아웃에서는 원본 대조 항목만 skip되며 나머지는 실행됩니다. 원본 TXT는 발표에 자동 복사하지 않습니다.
 
-```text
-https://hakyeoung.github.io/steam-recommender-progress/
-```
+브라우저 검사는 프로덕션 dist를 /steam-recommender-progress/ 하위 경로로 서비스해 루트와 /progress/ 모두 검사합니다. Chrome을 사용하며 CHROME_PATH로 다른 Chromium 실행 경로를 지정할 수 있습니다. 브라우저 프로필은 별도 임시 디렉터리이고 사용자 브라우저 프로필은 사용하지 않습니다.
 
-위 주소는 배포가 성공한 뒤 사용할 수 있습니다. 발표자료를 한 장씩 보려면 `#slide-1`부터 `#slide-6`까지 해시를 붙일 수 있으며, 과제 제출에는 기본 URL을 사용하면 됩니다. 소스 코드 저장소 주소나 Actions 실행 주소를 제출하지 마세요.
+검증 해상도: 1680×1044(1600×900 캡처), 1600×900, 1280×720, 1920×1080, 390×844. 스크린샷과 결과는 tests/artifacts/에 저장합니다. [최종 검증 보고](FINAL_REPORT.md)를 참고하세요.
 
-GitHub Free에서는 공개 저장소를 사용하세요. 저장소의 Actions가 비활성화되어 있다면 **Settings → Actions → General**에서 이 워크플로의 공식 `actions/*` 사용을 허용합니다. 이후 `main`에 push할 때마다 자동으로 다시 빌드하고 배포합니다. 기본 브랜치가 `main`이 아니라면 루트 `.github/workflows/deploy.yml`의 `branches: [main]`을 해당 브랜치명으로 수정하세요.
+## 기존 배포 유지
 
-Vite의 `base: './'`와 해시 기반 슬라이드 이동을 사용하므로 저장소 이름을 바꾸거나 하위 경로로 배포해도 자산 경로가 유지됩니다. API 키나 환경변수 설정은 필요하지 않습니다.
+기존 .github/workflows/deploy.yml은 수정하지 않았습니다. main push 시 기존 GitHub Actions가 npm ci → npm test → npm run build를 실행하고 steam-progress-slides/dist 하나를 기존 Pages에 올립니다.
+Vite base는 계속 ./입니다. 빌드에서 루트 HTML과 /progress/index.html이 같은 해시 자산을 참조하도록 깊이만 조정합니다. 이미지와 스타일은 모두 사이트 안에 포함되어 외부 서비스가 끊겨도 발표 화면을 표시합니다.
 
-배포 설정 참고: [Vite 공식 배포 안내](https://vite.dev/guide/static-deploy.html#github-pages), [GitHub Pages 공식 워크플로 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+- https://hakyeoung.github.io/steam-recommender-progress/
+- https://hakyeoung.github.io/steam-recommender-progress/progress/
 
-## 프로젝트 구조
+배포는 기존 main 브랜치와 GitHub Actions → GitHub Pages 절차를 사용합니다. 서비스 배포는 별도 관리자 인증이 필요합니다. 현재 단계와 설치·복구 명령은 [시연 구현 및 배포 보고](DEMO_IMPLEMENTATION_REPORT.md)를 확인하세요.
+이전 발표 정적 페이지·스타일·검색 데모와 과거 캡처는 정리했으며 Git 이력에 남습니다. /demo/는 최종 발표에서 사용하지 않아 제거했습니다.
 
-```text
-repository/
-├── README.md                        # 프로젝트 및 배포 안내 링크
-├── .github/workflows/deploy.yml      # GitHub는 저장소 루트에서 workflow를 읽음
-└── steam-progress-slides/            # 기존 프로젝트와 분리된 웹 슬라이드 앱
-    ├── package.json
-    ├── package-lock.json
-    ├── vite.config.js
-    ├── index.html
-    ├── public/favicon.svg
-    ├── scripts/build.mjs             # 기존 dist 정리 후 Vite 빌드
-    ├── src/
-    │   ├── main.jsx
-    │   ├── App.jsx                  # 해시/키보드/버튼 이동
-    │   ├── slides.jsx               # 발표 내용과 개념도
-    │   └── styles.css               # 반응형 Steam 스타일
-    └── README.md
-```
+## 시연 구현 검증
 
-새 저장소로 사용하려면 `steam-progress-slides/` 폴더와 루트 `.github/` 폴더를 새 저장소 루트에 **현재 구조 그대로** 복사하세요. 그 저장소에서 `git init -b main`, `git add .`, `git commit -m "Add Steam progress web slides"` 후 새 GitHub 저장소를 origin으로 연결하고 push하면 됩니다. 새 저장소의 제출 URL은 `https://<사용자명>.github.io/<저장소명>/`입니다.
+- `implementation/service/test.mjs`: HTTP 보안·쿠키·운영 저장소 분리 8개 검사 그룹.
+- `implementation/browser.mjs`: 새 경로의 전체 추천 흐름. Chrome/Edge × 일반/서드파티 쿠키 차단의 4환경.
+- `implementation/evidence/local-*.json`: 실제 새 코드의 로컬 HTTPS 검증 증거. 공개 운영 배포 검증과 구분합니다.
+- `node implementation/browser.mjs --live` / `--live --blocked` / `--live --edge` / `--live --edge --blocked`: 실제 배포 후 전체 시연 검증. 운영 경로의 변경 요청은 검사 도구가 차단합니다.
 
-## 발표 내용과 조작
+로컬 HTTPS 검사에는 임시 인증서 고정과 DNS 매핑을 사용하고, 루프백 테스트용 로컬 네트워크 접근 검사만 해제합니다. 실제 공개 배포 검사에는 이 설정을 사용하지 않습니다. 기존 격리 조사(`investigation/iframe/`)는 다시 실행하지 않았습니다.
+소스의 정식 변경 폴더는 `C:/gamer_recommend/recommender-mvp/presentation-embed-2026-12-11/`입니다. `implementation/service/`는 검토 가능한 변경 파일 사본입니다.
 
-1. 프로젝트 소개: Steam 보유 게임/플레이 시간 기반 개인 추천 서비스
-2. 9월 진행: Steam 계정 연동 및 데이터 수집, Steam Dataset 2025
-3. 9월 진행: Popularity, User-KNN, ALS, BPR 비교; Positive review + temporal evaluation; User-KNN 후보 선정
-4. 9월 진행: 5-core filtering 적용 시 실제 사용자 catalog overlap 0%; filtering 완화 후 추천 생성; 친구 계정에서 장르 취향 반영 부족 발견
-5. 10월 계획: 다양한 실제 계정에 적용하고 사용자 피드백으로 검증
-6. 10월 계획: genre/tag와 playtime 기반 content profile 추천 개선
+## 후속 수정 반영
 
-- 방향키 `←` / `↑`: 이전 장, `→` / `↓`: 다음 장
-- `PageUp` / `PageDown`, `Space`: 슬라이드 이동
-- `Home` / `End`: 첫 장 / 마지막 장
-- 왼쪽 목차, 하단 점, 이전/다음 버튼으로 직접 이동
-- 모바일에서는 상단 목차를 가로로 스크롤할 수 있고, 본문이 길면 슬라이드 내부를 스크롤합니다.
-- `#slide-N` 링크, 새로고침, 브라우저 뒤로/앞으로 이동을 지원합니다.
-
-본문 내용은 `src/slides.jsx`, 제목/목차는 같은 파일의 `slides` 배열에서 수정합니다. 정량 성능 점수, 사용자 수, 수집 규모 등 제공되지 않은 수치는 추가하지 않았습니다. 커버의 게임 이미지와 프로필 막대는 CSS 개념도이며 실제 추천 결과나 측정 점수가 아닙니다.
-
-이 프로젝트는 **진행 보고용 정적 발표자료**입니다. 실제 Steam API 요청이나 추천 모델 실행은 하지 않습니다. Google Fonts가 연결되지 않으면 시스템 글꼴을 사용하며, 외부 게임 이미지나 로그인 없이 동작합니다.
-
-## 커밋 준비
-
-저장소 루트에서 변경사항을 확인한 뒤, 필요한 경우 아래처럼 새 앱과 배포 설정만 커밋합니다. `node_modules/`, `dist/`, `.env`는 제외됩니다.
-
-```sh
-git status --short
-git add steam-progress-slides .github/workflows/deploy.yml README.md
-git commit -m "Add Steam progress slides and GitHub Pages deployment"
-git push origin main
-```
-
-이미 커밋된 상태라면 바로 `git push origin main`을 실행하고 위 Pages 설정을 진행하면 됩니다.
+5장 범례는 예·아니오·모르겠음으로 통일했습니다. 부담 문항은 부담스럽지 않았다로 바꾸어 예5·아니오1·모르겠음1로 대응합니다.
+일반 출처 표기는 제거하고1·8장의 공식 Steam 이미지 표기만 남겼습니다. 세션 보관·재이용·운영 점검·고유 이용자·방문자 수 설명을 발표에서 제거했습니다.
+요청별 반영 여부와 검증 범위는 FINAL_REPORT.md에 정리했습니다. 브라우저 검사는 현재14개 그룹입니다.

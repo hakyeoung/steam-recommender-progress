@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "actual_frame_blocking_reproduced_on_both_presentation_paths": true,
+  "deployed_source_hashes_matched": true,
+  "read_only_browser_preview_actual_start_screen": true,
+  "isolated_real_engine_questions": 16,
+  "isolated_result_and_feedback": true,
+  "isolated_video_audio": true,
+  "isolated_iframe_reload_session": true,
+  "isolated_keyboard_no_parent_navigation": true,
+  "production_mutations_forwarded": 0,
+  "operating_settings_changed": false,
+  "production_end_to_end_after_change_verified": false,
+  "third_party_blocking_effectively_forced": false,
+  "report_links_valid": true
+}

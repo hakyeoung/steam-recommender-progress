@@ -1,28 +1,35 @@
 {
+  "verified_at": "2026-12-11T03:17:25.505Z",
   "checks": [
-    "real JSON loaded on project-prefixed static path",
-    "source modal, original URL and browser SHA-256 check",
-    "different query produces different actual top result",
-    "no-match does not generate results",
-    "missing wiki source is explicitly empty",
-    "all 52 Python/JavaScript comparisons also pass in browser",
-    "audited false positive reproduces at its recorded rank via actual search",
-    "game switch loads Hades counts and corpus",
-    "version mixing examples and original evidence available",
-    "Mock record and unexecuted API status separated",
-    "findings replaces iframe with scoped evidence inclusion results",
-    "presentation next button reaches slide 8",
-    "all 8 desktop slides fit the 16:9 canvas with correct base contrast",
-    "keyboard navigation reaches experiment findings",
-    "presenter notes toggle",
-    "fullscreen enters and exits",
-    "all 8 mobile slides fit text and findings results remain reachable by scrolling",
-    "390px responsive layout has no horizontal overflow",
-    "JSON HTTP failure displays explicit error without fallback",
-    "malformed JSON schema displays explicit error",
-    "no browser JavaScript exceptions"
+    "root/: all 10 slides fit, requested caveats removed, only Steam image credits remain",
+    "progress/: all 10 slides fit, requested caveats removed, only Steam image credits remain",
+    "consistent yes/no/unknown legend and correctly rephrased burden counts",
+    "slide 3 prepares persistent embedded demo with explicit entry; network starts only on entry",
+    "actual screen enlargement, Escape and modal keyboard isolation",
+    "all 10 presenter notes are available and close normally",
+    "keyboard, buttons, pagination and current/total slide counter",
+    "out-of-range hashes clamp to valid slide indices",
+    "native fullscreen button and F shortcut enter, fit and exit",
+    "1600x900: all 10 slides preserve canvas ratio without overflow",
+    "1280x720: all 10 slides preserve canvas ratio without overflow",
+    "1920x1080: all 10 slides preserve canvas ratio without overflow",
+    "390x844: all 10 slides preserve canvas ratio without overflow",
+    "all local production resources load with no JavaScript errors or HTTP failures"
   ],
   "errors": [],
-  "static_prefix": "/steam-project/",
-  "screenshots": 19
+  "failedRequests": [],
+  "static_prefix": "/steam-recommender-progress/",
+  "slide_count": 10,
+  "viewports": [
+    "1680x1044",
+    "1600x900",
+    "1280x720",
+    "1920x1080",
+    "390x844"
+  ],
+  "live_deployment_checked": false,
+  "fullscreen": {
+    "ok": true,
+    "method": "button and F key, focused Chromium"
+  }
 }

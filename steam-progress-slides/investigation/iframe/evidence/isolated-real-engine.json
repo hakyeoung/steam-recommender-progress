@@ -1,0 +1,642 @@
+{
+  "at": "2026-12-11T02:42:59.003Z",
+  "scope": "real deployed code copied release, private localhost server and synthetic storage; browser-only CSP/cookie adaptation; NOT a production deployment or full production verification",
+  "sourceHashes": {
+    "server.mjs": "fc64a39454ed0a7623622ed11a9b48fa4f54c8ced6263ea657c2b15428b5b161",
+    "service.mjs": "5a4524be85ae8bb344bf549722bb27c1bccf924cc85a775222bc4ad7fca82c6e",
+    "dist/app.js": "c1a7736f943c76d7059c58562ca3711f44b59f75cea650af12246e5327ab68e5"
+  },
+  "observations": [
+    "real recommendation start and session creation in local synthetic store",
+    "iframe reload preserves HttpOnly partitioned session and question position",
+    "12-to-16 question extension and sessionStorage request key work inside iframe",
+    "answers advance through actual planner and final recommendation results are produced",
+    "iframe ArrowRight input does not trigger parent slide navigation",
+    "feedback saves only in isolated synthetic UserStudy store"
+  ],
+  "video": {
+    "status": "playing",
+    "currentTime": 28.291536,
+    "duration": 38.677,
+    "audioDecodedBytes": 24130,
+    "srcKind": "direct"
+  },
+  "answers": 16,
+  "result_received": true,
+  "result_unchanged_after_feedback": true,
+  "synthetic_sessions": 1,
+  "study_environment": "synthetic",
+  "source_files_unchanged": true,
+  "production_requests_forwarded": 0,
+  "traffic": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/reference-selection.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/question-video.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/steam-selection.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/user-study.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/steam-profile-help.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/segment-player.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/study/config",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/visit",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 401,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/session",
+      "status": 201,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "POST",
+      "path": "/api/question-intro",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/style.css",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/app.js",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/reference-selection.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/question-video.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/steam-selection.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/user-study.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/steam-profile-help.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/segment-player.mjs",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/study/config",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/visit",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/questions/extend",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/answers",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/recommendations",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/recommendations/viewed",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/study/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/study/initial",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": "https://game-recommend.pusan.dev"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200,
+      "destination": "private local synthetic server",
+      "origin": null
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "CSP and cookie attributes were adapted only in the diagnostic browser",
+    "No new /presentation-demo/ route or cookie namespace implementation was deployed",
+    "Real Fetch-Metadata header coverage and browser third-party blocking require deployment tests",
+    "Only this Chrome profile and the first encountered video were tested"
+  ]
+}

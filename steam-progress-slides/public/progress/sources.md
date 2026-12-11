@@ -1,33 +1,55 @@
-# 발표 근거와 검증 범위
+# 발표 근거와 이미지 출처
 
-2026-10-23 기준. 원 프로젝트 `C:\gamer_recommend`는 읽기만 수행했고 추천 알고리즘과 실험 결과는 수정하지 않았습니다.
+기준일: 2026-12-11 (KST). 최종 발표는 원본 집계와 현재 운영 구현을 대조했다.
+운영 추천 서비스: https://game-recommend.pusan.dev
+발표 화면·그래프·스타일은 정적 자산이다. 3장의 실제 시연은 운영 서비스와 인터넷 연결을 사용하며, 6장 설명에는 검증 캡처 사본을 사용한다.
 
-| 슬라이드 | 근거 | 해석 범위 |
+## 수치와 해석
+
+| 슬라이드 | 출처 | 표본과 해석 |
 |---|---|---|
-| 1 | 기존 발표자료, 사용자 제공 목표 | 프로젝트 목적 |
-| 2 | recommender-experiment/src/run_real_user.py: nearest_users, recommend, binary profile; run_experiment_v2.py: load_positive, split_interactions | 긍정 리뷰로 학습, 실제 계정의 playtime_forever > 0을 이진 입력. 시간의 크기 가중 없음. 보유 게임 제외 |
-| 3 | 발표 요청에 명시된 친구 테스트 사례 | 정성적 관찰. 참가자 수·만족도·정확도는 미측정 |
-| 4 | 사용자 제공 분석 동기 | 게임 비교의 분석 축. 추출 완료 결과·게임 전체 규칙으로 해석하지 않음 |
-| 5 | feature-extraction-experiment/README.md 데이터 소스 A/B/C 정의, PILOT_REPORT.md | A=상점, B=위키+공식, C=동일 B+리뷰. 현재 위키 미확보. 실제 LLM 비교 미완료 |
-| 6 | DATA_QUALITY_REPORT.md quality-004, PILOT_REPORT.md, 데모 감사 JSON | 확인 근거 문단: Isaac 17개 중 선택 5개·누락 12개, Hades 19개 중 선택 4개·누락 15개. 검색으로 선택한 LLM 입력 후보이며 실제 API 전송 전. 전체 검색 정확도·재현율 아님. 33개는 기존 테스트 기록, 실제 API 호출 0회 |
-| 7 | DATA_QUALITY_REPORT.md quality-004 및 기존 감사 자료 | 자료 확보·검색 누락/오탐·버전 혼합의 한계. Isaac 5/17, Hades 4/19는 확인 근거의 B 입력 포함 결과. 전체 정확도·재현율 아님 |
-| 8 | DATA_QUALITY_REPORT.md, EVIDENCE_EXPERIMENT_REPORT.md와 사용자 제공 계획 | 현재 한계와 향후 계획. 추천 재정렬과 개선 효과 미검증 |
+| 1~2 | 운영 배포 보고서, adaptive-supported-b.mjs, question-planner-v2.mjs, web/question-presentation.mjs, 운영 overrides/service.mjs·app.js | 30게임, 적응형 질문, 추천 이유·우려. 과거 실험과 미채택 정책은 제외 |
+| 3 | 실제 운영 서비스 https://game-recommend.pusan.dev/ | 새 탭에서 직접 시연. 내부 삽입은 서비스의 frame-ancestors 정책으로 금지 |
+| 4 | 전체-이용-집계-2026-12-11.txt | 08:33 KST 저장소 마지막 상태. 전체 정책 33/31/26/14/8세션. 고유 인원·전환 퍼널 아님 |
+| 5 | 피드백-정리-2026-12-11.txt §3 | 08:09:59 KST 평가 스냅샷. 현재 정책 피드백 7세션. 부담 문항 방향 반대 |
+| 6 | 같은 정리 §7, 운영 배포 보고서 §3 | 현재 정책 동의 평가 기록 중 결과 확정 9세션. 12문항 5/16문항 4/20문항 0. 중앙값 133초/평균149초/범위60~342초 |
+| 7 | 같은 정리 §4·§9 | 현재 정책 4세션(S03·S06·S10·S12), 게임 평가 15건. 관심 6/유보7/기존인지2/비관심0. 구매·플레이 미확인 |
+| 8 | 같은 정리 §4·§5·§10 | new + yes 3건, 2세션. Slay the Spire·Balatro 의견은 엄격한 발견에 추가하지 않음 |
+| 9 | 같은 정리 §5·§10 | 원문 발췌. 반복·영상 각각 현재 2세션. 게임 수는 현재1+이전1. 인용 식별자는 정리의 임시 익명 번호 |
+| 10 | 같은 정리 §2~8, 현재 구현 | 탐색적 평가. 개선 효과·정확도 일반화 불가. 후보 누락 미평가 |
 
-## 함께 제공하는 실제 점검 자료
+현재 정책: supported-first-b/1. 현재 데이터 릴리스: development-thirty-enriched-v1.
+원 프로젝트는 C:/gamer_recommend/recommender-mvp 이며 읽기 전용으로 참고했다.
+현재 운영 반영 근거: staged-budget-deployment-2026-12-04/REPORT.md 및 overrides/.
+배포 보고서의 출시 당시 ‘동의 평가 0건’은 12월 4일 시점이다. 최신 사용자 평가 수치는 지정된 12월 11일 두 원본 집계를 우선했다.
+개인정보·원본 세션·실험용 가상 응답·독립 검증 게임 데이터는 발표에 포함하지 않았다.
 
-- [자료 품질 보고서](../demo/data/DATA_QUALITY_REPORT.md)
-- [수집 문서·문단 JSON](../demo/data/corpus.json)
-- [검토 근거 원문과 출처](../demo/data/audit/evidence.md)
-- [공지 점검 목록 CSV](../demo/data/audit/official_inventory.csv)
-- [검색 상위 결과 CSV](../demo/data/audit/search_top3.csv)
-- [포함된 데모 파일의 SHA-256 기록](demo-manifest.json)
+## 서비스 캡처
 
-Isaac의 5/17과 Hades의 4/19는 quality-004에서 확인한 근거 문단 중 기존 B 입력에 포함된 개수입니다. 전체 검색 재현율·추출 정확도·추천 성능이 아닙니다. 관련 공지 15/78·17/42 역시 에이전트 1차 점검이며 사람의 독립 전수 검증이 아닙니다.
+캡처 원본은 변경하지 않고 복사했다. CSS로 일부 영역을 확대 표시하고 클릭 시 전체 사본을 보여 준다.
+각 파일의 원본 상대 경로와 SHA256: [이미지 출처·해시](../media/assets-manifest.json).
 
-후속 evidence-003의 DIRECT/RETRIEVED 실험은 게임별 공식 문서 6개를 고정한 별도 비교입니다. 기존 전체 공지 코퍼스의 B 입력과 분모가 다르므로 이 발표 수치에 혼합하지 않았습니다. 추가 위키 확보 및 실제 LLM 추출은 여전히 미완료입니다.
+- start.png: user-test-deployment-2026-12-03/browser/public-mobile-start.png. 공개 운영 UI 검증 캡처.
+- question.png: candidate-policy-2026-12-01/verification/screenshots/1280-new-candidate-question.png. 같은 문구·영상 UI의 검증 캡처이며 12·16·20 구조의 증거로 쓰지 않음.
+- result.png: staged-budget-deployment-2026-12-04/browser/desktop-result-20.png. 최종 예산 정책 UI 검증 캡처.
+- feedback.png: user-test-deployment-2026-12-03/browser/mobile-initial-feedback.png. 현재 사용자 평가 UI의 검증 캡처. 캡처의 선택값은 실제 이용 평가와 별개.
+- checkpoint.png: staged-budget-deployment-2026-12-04/browser/desktop-checkpoint-12.png. 결과 보기/4문항 더 답하기 선택 구조.
 
-기존 데모 README의 실험 전체 재실행 기록은 45개이며, 이번 실행 결과는 발표 코드의 README/검증 보고서를 따릅니다. 발표의 33개는 사용자 요청의 기존 Mock 검증 기록으로 유지합니다. 테스트 개수로 LLM 품질을 주장하지 않습니다.
+캡처는 동일 실제 이용자의 연속 흐름을 기록한 자료가 아니며 검증 화면의 추천 개수와 선택값은 발표의 평가 건수에 포함하지 않는다.
 
-데모의 원본 검색 코드와 JSON 데이터는 그대로 복사했습니다. 배포용 사본에서는 발표로 돌아가는 링크와 품질 보고서의 미포함 원 프로젝트 참조 링크만 조정했습니다. `.env`, API 키, Steam 계정 CSV, Mock 모델 출력, 원본 raw.bin은 포함하지 않습니다.
+## 공식 게임 이미지
 
-발표의 iframe 시연은 제거했습니다. 기존 정적 데모 소스와 데이터는 `../demo/`에 보존하며 발표 실행 중 로드하지 않습니다.
+실제 서비스 web/public/game-images/에서 복사. 출처·원본 해시는 web/public/game-images.json과 대조했다.
+권리는 각 게임의 권리자에게 있다. 생성형 이미지나 임의 게임 화면은 사용하지 않았다.
+
+- Monster Train: https://cdn.akamai.steamstatic.com/steam/apps/1102190/library_600x900.jpg
+- Hand of Fate: https://cdn.akamai.steamstatic.com/steam/apps/266510/library_600x900.jpg
+- Noita: https://cdn.akamai.steamstatic.com/steam/apps/881100/library_600x900.jpg
+
+표지는 게임 이미지를 배경 요소로 재사용한다. 신규 발견 슬라이드에서는 게임명·전체 캡슐 구도를 식별할 수 있게 표시한다.
+
+## 후속 수정의 표시 규칙
+
+슬라이드 화면에는1·8장의 공식 Steam 이미지 크레딧만 표시한다. 이 파일은 검증용 근거로 보관하며 발표 화면에서 링크하지 않는다.
+4장은 저장총량33과 관련 설명을 제외해31/26/14/8만 표시한다.
+5장 원본 부담 응답은 예1/아니오5/모르겠음1이고, 긍정형 문장 ‘부담스럽지 않았다’의 표시값은 예5/아니오1/모르겠음1이다. 원본은 변경하지 않았다.

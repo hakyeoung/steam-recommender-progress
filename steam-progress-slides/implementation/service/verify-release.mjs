@@ -1,0 +1,12 @@
+import {readFileSync,readdirSync,lstatSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const [dir,previous]=process.argv.slice(2),base=resolve(dir),m=JSON.parse(readFileSync(join(base,'RELEASE.json'),'utf8')),old=JSON.parse(readFileSync(join(resolve(previous),'RELEASE.json'),'utf8')),sha=b=>createHash('sha256').update(b).digest('hex');
+const files=[];function walk(p,r=''){for(const e of readdirSync(p,{withFileTypes:true})){const key=r?r+'/'+e.name:e.name;assert(!lstatSync(join(p,e.name)).isSymbolicLink());if(e.isDirectory())walk(join(p,e.name),key);else files.push(key);}}walk(base);
+assert.deepEqual(files.sort(),[...Object.keys(m.files),'RELEASE.json'].sort());for(const [p,h]of Object.entries(m.files))assert.equal(sha(readFileSync(join(base,p))),h,p);
+assert.equal(m.operating_release,'20261211-presentation-demo-v1');assert.equal(old.operating_release,'20261204-reviewed-video-hls-v2');assert.deepEqual(m.catalog_release,old.catalog_release);
+for(const k of ['policy','question_policy','session_contract','default_questions','extension_questions','max_questions'])assert.deepEqual(m[k],old[k]);
+assert.deepEqual(Object.keys(old.files).filter(p=>old.files[p]!==m.files[p]),['recommender-mvp/web/server.mjs']);
+assert.deepEqual(Object.keys(m.files).filter(p=>!old.files[p]).sort(),['recommender-mvp/web/dist/demo-bridge.mjs','recommender-mvp/web/embed-runtime.mjs']);
+console.log(JSON.stringify({verified:true,operating_release:m.operating_release,files:files.length,root_UI_engine_policy_game_data_video_unchanged:true,only_modified_existing_file:'web/server.mjs'}));

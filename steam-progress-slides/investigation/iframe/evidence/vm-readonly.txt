@@ -1,0 +1,19 @@
+﻿/opt/gamer-recommend/releases/20261204-reviewed-video-hls-v2
+ActiveState=active
+FragmentPath=/etc/systemd/system/gamer-recommend.service
+HTTP/1.1 200 OK
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+Strict-Transport-Security: max-age=31536000
+Content-Type: text/html; charset=utf-8
+Content-Length: 1034
+Date: Fri, 11 Dec 2026 02:41:29 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+fc64a39454ed0a7623622ed11a9b48fa4f54c8ced6263ea657c2b15428b5b161  /opt/gamer-recommend/current/recommender-mvp/web/server.mjs
+5a4524be85ae8bb344bf549722bb27c1bccf924cc85a775222bc4ad7fca82c6e  /opt/gamer-recommend/current/recommender-mvp/web/service.mjs
+c1a7736f943c76d7059c58562ca3711f44b59f75cea650af12246e5327ab68e5  /opt/gamer-recommend/current/recommender-mvp/web/dist/app.js
+nginx_not_installed_in_vm_path

@@ -1,0 +1,22 @@
+.stage{position:relative}
+.demo-panel{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;gap:10px;max-width:1920px;margin:auto}
+.demo-panel[hidden],.canvas-wrap[hidden]{display:none}
+.demo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:none}
+.demo-toolbar .eyebrow{font-size:11px;letter-spacing:.08em}
+.demo-toolbar h1{font-size:24px;margin:4px 0 0;letter-spacing:-.04em}
+.demo-actions{display:flex;gap:8px}
+.demo-actions button,.demo-cover button,.demo-failure button,.demo-failure a{border:1px solid #b8c5bd;border-radius:7px;padding:11px 16px;font:inherit;font-size:14px;background:#fff;color:#203d33;cursor:pointer}
+.demo-panel .primary{background:#174c3a;border-color:#174c3a;color:white;font-weight:700}
+.demo-viewport{position:relative;flex:1;min-height:0;background:#f6f7f4;border:1px solid #cad2cb;border-radius:9px;overflow:hidden}
+.demo-viewport iframe{width:100%;height:100%;border:0;display:block;background:white}
+.demo-panel:not(.demo-active) iframe{pointer-events:none}
+.demo-cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#eef2ecf2}
+.demo-cover span{font-size:48px;font-weight:750;letter-spacing:-.06em;color:#194d3c}
+.demo-cover p{font-size:20px;margin:20px 16px 28px}
+.demo-cover button{font-size:18px;padding:15px 26px}
+.demo-caption{font-size:12px;color:#647269;min-height:18px;flex:none}
+.demo-status{position:absolute;inset:0;display:grid;place-items:center;background:#f6f7f4;color:#3d574a}
+.demo-failure{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f5f4ee;gap:12px;text-align:center}
+.demo-failure p{margin:0 12px 8px}.demo-failure a{text-decoration:none;background:transparent}
+button:disabled{cursor:default;opacity:.4}
+@media(max-width:700px){.demo-toolbar{align-items:flex-start;gap:10px}.demo-toolbar h1{font-size:17px}.demo-actions{flex-wrap:wrap;justify-content:flex-end}.demo-actions button{padding:9px;font-size:12px}.demo-cover span{font-size:35px}.demo-cover p{font-size:16px}.demo-caption{font-size:10px}}

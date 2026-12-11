@@ -1,4 +1,4 @@
-// Dependency-free Chromium DevTools smoke test on a project-prefixed static server.
+// Chromium CDP checks against production files under a GitHub Pages repository prefix.
 import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir,mkdtemp,rm} from 'node:fs/promises';
 import {resolve,extname,sep,join} from 'node:path';
@@ -8,119 +8,89 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../dist/',import.meta.url));
 const artifacts=fileURLToPath(new URL('./artifacts/',import.meta.url));
-const prefix=process.env.SITE_PREFIX || '/steam-project/';
-const types={'.js':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8'};
+const prefix='/steam-recommender-progress/';
+const types={'.js':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.json':'application/json','.md':'text/plain; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
+const failedRequests=[],errors=[],checks=[];
 const server=createServer(async(req,res)=>{
-  try{
-    const url=new URL(req.url,'http://localhost');
-    if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return;}
-    let path=resolve(root,decodeURIComponent(url.pathname.slice(prefix.length))||'index.html');
-    if(!path.startsWith(resolve(root)+sep)&&path!==resolve(root)){res.writeHead(403).end();return;}
-    if(url.pathname.endsWith('/'))path=join(path,'index.html');
-    const body=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'}).end(body);
-  }catch{res.writeHead(404).end();}
+ try{
+  const url=new URL(req.url,'http://localhost');
+  if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return;}
+  let path=resolve(root,decodeURIComponent(url.pathname.slice(prefix.length))||'.');
+  if(!path.startsWith(resolve(root)+sep)&&path!==resolve(root)){res.writeHead(403).end();return;}
+  if(url.pathname.endsWith('/'))path=join(path,'index.html');
+  const body=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'}).end(body);
+ }catch{failedRequests.push(req.url);res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin=process.env.SITE_ORIGIN || `http://127.0.0.1:${server.address().port}`;
-const demo=origin+prefix+'demo/index.html';
-const profile=await mkdtemp(join(tmpdir(),'steam-evidence-browser-'));
+const origin=`http://127.0.0.1:${server.address().port}`,profile=await mkdtemp(join(tmpdir(),'final-slides-browser-'));
 const browser=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const child=spawn(browser,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{windowsHide:true,stdio:'ignore'});
-let socket;let id=0;const pending=new Map();const checks=[];const errors=[];let lastError;
+const child=spawn(browser,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
+let socket,id=0,lastError; let browserLog=''; child.stderr.on('data', c=>{browserLog+=c;}); child.on('exit',(code)=>{if(code)lastError=new Error('Browser exit '+code+': '+browserLog.slice(-2000));});const pending=new Map();
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-async function eventually(fn,timeout=20000){const start=Date.now();while(Date.now()-start<timeout){try{if(await fn())return;}catch(e){lastError=e;}await delay(100);}throw new Error('Timed out: '+(lastError?.message||fn.toString()));}
-function send(method,params={}){return new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}));});}
-async function js(expression){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
-async function click(selector){assert.ok(await js(`!!document.querySelector(${JSON.stringify(selector)})`),selector);await js(`document.querySelector(${JSON.stringify(selector)}).click()`);}
-async function ready(){await eventually(()=>js(`!!document.querySelector('#game-name') && document.querySelector('#game-name').textContent.includes('Isaac')`));}
-async function shot(name){const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(join(artifacts,name+'.png'),Buffer.from(r.data,'base64'));}
+async function eventually(fn,timeout=15000){lastError=undefined;const start=Date.now();while(Date.now()-start<timeout){try{if(await fn())return;}catch(e){lastError=e;}await delay(80);}throw new Error('Timed out: '+(lastError?.message||fn.toString())+' Browser log: '+browserLog.slice(-2500));}
+function send(method,params={}){return new Promise((resolve,reject)=>{const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(new Error('CDP timeout '+method));},20000);pending.set(n,{resolve,reject,timer});socket.send(JSON.stringify({id:n,method,params}));});}
+async function js(expression,userGesture=false){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
+async function click(selector){const point=await js(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);assert.ok(point,selector);await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});await delay(30);}
+async function key(key,code=key){const windowsVirtualKeyCode=({Escape:27,Home:36,End:35,PageDown:34,ArrowRight:39,ArrowLeft:37,f:70,n:78})[key]||0;await send('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode});}
+async function go(n){await js(`location.hash='#slide-${n}'`);await eventually(()=>js(`document.querySelector('.slide')?.dataset.slide==='${n}'`));await js('document.fonts.ready');await delay(70);}
+async function shot(name,canvas=true){const clip=canvas?await js(`(()=>{const r=(document.querySelector('.demo-panel:not([hidden])')||document.querySelector('.canvas-wrap')).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,scale:1}})()`):undefined;const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,...(clip?{clip}:{})});await writeFile(join(artifacts,name+'.png'),Buffer.from(r.data,'base64'));}
 function pass(name){checks.push(name);process.stdout.write('PASS '+name+'\n');}
+async function layout(n){
+ if(n===3){const r=await js(`(()=>{const p=document.querySelector('.demo-panel'),r=p.getBoundingClientRect();return {visible:!p.hidden,inside:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,overflow:document.documentElement.scrollWidth>innerWidth+1};})()`);assert.equal(r.visible,true);assert.equal(r.inside,true);assert.equal(r.overflow,false);return;}
+
+ const report=await js(`(()=>{const s=document.querySelector('.slide'),r=s.getBoundingClientRect(),f=document.querySelector('.slide-source').getBoundingClientRect();const issues=[];
+ for(const e of s.querySelectorAll('h1,h2,p,figcaption,blockquote,.experience-label,.ratio,.usage-row>span,.rating-row>span,.feedback-row strong,.feedback-row small,.future-tasks li')){if(e.closest('.cover-art'))continue;const b=e.getBoundingClientRect();if(b.left<r.left-1||b.right>r.right+1||b.bottom>r.bottom+1||b.top<r.top-1)issues.push('outside: '+e.textContent);if(e.scrollWidth>e.clientWidth+2)issues.push('text width: '+e.textContent);if(!e.closest('.slide-source')&&b.bottom>f.top-5&&e!==s.querySelector('h1'))issues.push('footer overlap: '+e.textContent);}
+ return {issues,slideOverflow:s.scrollHeight>s.clientHeight+1,pageOverflow:document.documentElement.scrollWidth>innerWidth+1};})()`);
+ assert.deepEqual(report.issues,[],`slide ${n}: text geometry`);assert.equal(report.slideOverflow,false,`slide ${n}: vertical overflow`);assert.equal(report.pageOverflow,false,`slide ${n}: page width`);
+}
 try{
-  let port;
-  child.on('error',e=>{lastError=e;});
-  await eventually(async()=>{const lines=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n');port=Number(lines[0]);return port>0;});
-  const targets=await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-  const target=targets.find(t=>t.type==='page');
-  socket=new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true});});
-  socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);if(m.error)p.reject(new Error(m.error.message));else p.resolve(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);});
-  await send('Page.enable');await send('Runtime.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1080,deviceScaleFactor:1,mobile:false});
-  await mkdir(artifacts,{recursive:true});
-  await send('Page.navigate',{url:demo});await ready();
-  assert.match(await js(`document.querySelector('#content').textContent`),/78/);assert.match(await js(`document.querySelector('#content').textContent`),/36/);pass('real JSON loaded on project-prefixed static path');
-  await shot('01-inventory');
-  await click('[data-action="source"]');await eventually(()=>js(`document.querySelector('dialog').open && document.querySelector('.integrity').textContent.includes('일치')`));
-  assert.ok(await js(`document.querySelector('#source-content a').href.startsWith('https://')`));pass('source modal, original URL and browser SHA-256 check');await click('#close-dialog');
-  await click('[data-view="search"]');await click('[data-id="passive item"]');
-  const first=await js(`document.querySelector('.result').dataset.paragraph`);
-  await click('[data-id="effect stacking"]');const second=await js(`document.querySelector('.result').dataset.paragraph`);assert.notEqual(first,second);pass('different query produces different actual top result');await shot('02-search');
-  await js(`document.querySelector('#query').value='zzzzunfindabletokenzzzz'; document.querySelector('#search-form').requestSubmit()`);
-  assert.equal(await js(`document.querySelectorAll('.result').length`),0);assert.match(await js(`document.querySelector('#search-results').textContent`),/일치하는 문단이 없습니다/);pass('no-match does not generate results');
-  await js(`document.querySelector('#scope').value='wiki';document.querySelector('#scope').dispatchEvent(new Event('change'))`);
-  assert.equal(await js(`document.querySelectorAll('.result').length`),0);assert.match(await js(`document.querySelector('#search-results').textContent`),/수집된 문서가 없습니다/);pass('missing wiki source is explicitly empty');
-  await click('[data-action="compare"]');await eventually(()=>js(`document.querySelector('#comparison').textContent.includes('52 / 52')`));pass('all 52 Python/JavaScript comparisons also pass in browser');
-  await click('[data-view="quality"]');assert.match(await js(`document.querySelector('#content').textContent`),/17/);await shot('03-quality-missing');
-  await click('[data-id="false"]');assert.match(await js(`document.querySelector('.case-reason').textContent`),/검색 목적과 무관/);
-  const audited=await js(`document.querySelector('.result').dataset.paragraph`);
-  const auditedRank=await js(`Number(document.querySelector('.rank-number').textContent.replace('#',''))`);await shot('04-quality-false-positive');
-  await click('[data-action="audit-search"]');assert.equal(await js(`document.querySelectorAll('.result')[${auditedRank-1}].dataset.paragraph`),audited);pass('audited false positive reproduces at its recorded rank via actual search');
-  await click('[data-game="1145360"]');assert.equal(await js(`document.querySelector('#game-name').textContent`),'Hades');
-  await click('[data-view="inventory"]');assert.match(await js(`document.querySelector('#content').textContent`),/42/);assert.match(await js(`document.querySelector('#content').textContent`),/51/);pass('game switch loads Hades counts and corpus');
-  await click('[data-view="quality"]');await click('[data-id="version"]');assert.match(await js(`document.querySelector('#content').textContent`),/Early Access/);pass('version mixing examples and original evidence available');
-  await click('[data-view="status"]');assert.match(await js(`document.querySelector('#content').textContent`),/33개通過|33개 통과/);assert.match(await js(`document.querySelector('#content').textContent`),/미실행/);await shot('05-status');pass('Mock record and unexecuted API status separated');
-  await send('Page.navigate',{url:origin+prefix+'progress/index.html#slide-7'});
-  await eventually(()=>js(`!document.querySelectorAll('.slide')[6].hidden`));
-  assert.equal(await js(`document.querySelectorAll('iframe').length`),0);
-  assert.match(await js(`document.querySelector('#title-7').textContent`),/근거 확보와 검색의 한계/);
-  assert.equal(await js(`document.querySelectorAll('.findings-table tbody tr').length`),2);
-  assert.match(await js(`document.querySelector('.findings-caveat').textContent`),/전체 검색 정확도나 재현율을 의미하지 않습니다/);
-  await shot('06-experiment-findings');pass('findings replaces iframe with scoped evidence inclusion results');
-  await click('#next');assert.equal(await js(`document.querySelectorAll('.slide')[7].hidden`),false);pass('presentation next button reaches slide 8');
-  await send('Emulation.setDeviceMetricsOverride',{width:1600,height:900,deviceScaleFactor:1,mobile:false});
-  for(let n=1;n<=8;n++){
-    await js(`location.hash='#slide-${n}'`);
-    await eventually(()=>js(`!document.querySelectorAll('.slide')[${n-1}].hidden`));
-    await delay(350);
-    await shot(`slide-${n}`);
-    assert.equal(await js(`document.querySelectorAll('.slide')[${n-1}].scrollHeight <= document.querySelectorAll('.slide')[${n-1}].clientHeight+1`),true,`slide ${n} content fits`);
-    assert.equal(await js(`document.querySelector('.slide-scroll').scrollHeight <= document.querySelector('.slide-scroll').clientHeight+1`),true,`slide ${n} container fits`);
+ let port;child.on('error',e=>{lastError=e;});
+ await eventually(async()=>{const endpoint=/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/.exec(browserLog);if(endpoint){port=Number(endpoint[1]);return true;}const lines=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n');port=Number(lines[0]);return port>0;});
+ const targets=await(await fetch(`http://127.0.0.1:${port}/json/list`)).json();socket=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true});});
+ socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);if(m.error)p.reject(new Error(m.error.message));else p.resolve(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error')process.stderr.write('BROWSER '+m.params.entry.text+'\\n');else if(m.method==='Network.responseReceived'&&m.params.response.status>=400)failedRequests.push(m.params.response.url);});
+ await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Log.enable');await mkdir(artifacts,{recursive:true});
+ await send('Emulation.setDeviceMetricsOverride',{width:1680,height:1044,deviceScaleFactor:1,mobile:false});
+ const htmlRoot=await readFile(join(root,'index.html'),'utf8'), htmlProgress=await readFile(join(root,'progress','index.html'),'utf8');
+ assert.ok(htmlProgress.includes('../assets/'));assert.ok(htmlRoot.includes('./assets/'));
+ for(const entry of ['', 'progress/']){
+  await send('Page.navigate',{url:origin+prefix+entry+'#slide-1'});await eventually(()=>js(`document.querySelector('.slide')?.dataset.slide==='1'`));
+  for(let n=1;n<=10;n++){
+    await go(n);await js(`Promise.all([...document.querySelectorAll('.slide img')].map(i=>i.decode()))`);await layout(n);
+    assert.doesNotMatch(await js(`document.querySelector('.slide').innerText`),/출처:|재이용|운영 점검|고유 이용자|전체 방문자|서버에 남은|저장된 세션|긍정적 경험|개선 신호|\?{2,}/);
+    assert.equal(await js(`document.querySelector('.slide-source>span').textContent`),n===1||n===8?'이미지: 공식 Steam':'');
+    if(entry==='progress/')await shot(`slide-${String(n).padStart(2,'0')}`);
   }
-  assert.equal(await js(`getComputedStyle(document.documentElement).color`),'rgb(230, 237, 244)');
-  pass('all 8 desktop slides fit the 16:9 canvas with correct base contrast');
-  await js(`location.hash='#slide-6'`);await eventually(()=>js(`!document.querySelectorAll('.slide')[5].hidden`));
-  assert.equal(await js(`getComputedStyle(document.querySelector('.retrieval-table')).display`),'table');
-  assert.equal(await js(`getComputedStyle(document.querySelector('.retrieval-table td')).borderRightWidth`),'1px');
-  assert.deepEqual(await js(`Array.from(document.querySelectorAll('.retrieval-table tbody tr'),row=>{const cells=[...row.children].map(e=>e.getBoundingClientRect());return cells.length===4&&cells.every(e=>Math.abs(e.top-cells[0].top)<1)&&cells.every((e,i)=>i===0||e.left>=cells[i-1].right-1);})`),[true,true]);
-  assert.equal(await js(`['legacy.css','progress.css','progress.mjs'].every(name=>[...document.querySelectorAll('link[href],script[src]')].some(e=>{const u=new URL(e.href||e.src);return u.pathname.endsWith('/'+name)&&/^[0-9a-f]{12}$/.test(u.searchParams.get('v'));}))`),true,'production assets are revisioned');
-  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
-  await eventually(()=>js(`!document.querySelectorAll('.slide')[6].hidden`));pass('keyboard navigation reaches experiment findings');
-  await click('#notes-toggle');assert.equal(await js(`document.querySelector('#notes').hidden`),false);await click('#notes-close');pass('presenter notes toggle');
-  await click('#fullscreen');await eventually(()=>js(`!!document.fullscreenElement`));await js(`document.exitFullscreen()`);pass('fullscreen enters and exits');
-  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-  for(let n=1;n<=8;n++) {await js(`location.hash='#slide-${n}'`);await eventually(()=>js(`!document.querySelectorAll('.slide')[${n-1}].hidden`));assert.equal(await js(`document.documentElement.scrollWidth <= innerWidth`),true,`mobile slide ${n} fits width`);assert.deepEqual(await js(`[...document.querySelectorAll('.slide:not([hidden]) h1,.slide:not([hidden]) h3,.slide:not([hidden]) p,.slide:not([hidden]) li,.slide:not([hidden]) td')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)`),[],`mobile slide ${n} text fits`);}
-  await js(`location.hash='#slide-6'`);await eventually(()=>js(`!document.querySelectorAll('.slide')[5].hidden`));await delay(350);await shot('10-mobile-retrieval');
-  await js(`document.querySelector('.slide-scroll').scrollTop=document.querySelector('.slide-scroll').scrollHeight`);
-  assert.equal(await js(`document.querySelector('.retrieval-caveat').getBoundingClientRect().bottom <= document.querySelector('.slide-scroll').getBoundingClientRect().bottom+1`),true,'mobile slide 6 disclaimer remains reachable');
-  assert.deepEqual(await js(`[...document.querySelectorAll('.retrieval-table tbody td')].map(e=>e.textContent)`),['17개','5개','12개','19개','4개','15개']);
-  await shot('11-mobile-retrieval-results');
-  await js(`location.hash='#slide-7'`);await eventually(()=>js(`!document.querySelectorAll('.slide')[6].hidden`));await delay(350);await shot('08-mobile-presentation');
-  await js(`document.querySelector('.slide-scroll').scrollTop=document.querySelector('.slide-scroll').scrollHeight`);
-  assert.equal(await js(`document.querySelector('.findings-caveat').getBoundingClientRect().bottom <= document.querySelector('.slide-scroll').getBoundingClientRect().bottom+1`),true,'mobile findings disclaimer is reachable');
-  await shot('09-mobile-findings-results');pass('all 8 mobile slides fit text and findings results remain reachable by scrolling');
-  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await send('Page.navigate',{url:demo});await ready();
-  assert.equal(await js(`document.documentElement.scrollWidth <= innerWidth`),true);await shot('07-mobile');pass('390px responsive layout has no horizontal overflow');
-  // Failure scenario: real 404, no fallback data. Independent new document.
-  const injection=await send('Page.addScriptToEvaluateOnNewDocument',{source:`const realFetch=window.fetch;window.fetch=(url,...args)=>String(url).includes('corpus.json')?Promise.resolve(new Response('',{status:404})):realFetch(url,...args);`});
-  await send('Page.navigate',{url:demo});await eventually(()=>js(`!!document.querySelector('.load-error')`));assert.equal(await js(`document.querySelectorAll('.result').length`),0);pass('JSON HTTP failure displays explicit error without fallback');
-  await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});
-  await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.fetch=()=>Promise.resolve(new Response('{}',{status:200,headers:{'Content-Type':'application/json'}}));`});
-  await send('Page.navigate',{url:demo});await eventually(()=>js(`!!document.querySelector('.load-error')`));pass('malformed JSON schema displays explicit error');
-  assert.deepEqual(errors,[]);pass('no browser JavaScript exceptions');
-  await writeFile(join(artifacts,'browser-results.json'),JSON.stringify({checks,errors,static_prefix:prefix,screenshots:19},null,2)+'\n');
-  process.stdout.write(`${checks.length} browser checks passed.\n`);
-}finally{
-  if(socket?.readyState===1){try{await send('Browser.close');}catch{}socket.close();}
-  child.kill();server.closeAllConnections();await new Promise(r=>server.close(r));
-  // Delete only the exact uniquely-created temporary browser profile.
-  await delay(400);await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200}).catch(()=>{});
+  pass(`${entry||'root/'}: all 10 slides fit, requested caveats removed, only Steam image credits remain`);
+ }
+ await go(5);
+ assert.deepEqual(await js(`[...document.querySelectorAll('.experience-row')].map(r=>[...r.querySelectorAll('.stack>div')].map(x=>x.textContent.trim()))`),[['예 6','아니오 1'],['예 3','아니오 1','모르겠음 3'],['예 5','아니오 1','모르겠음 1'],['예 5','모르겠음 2']]);
+ assert.equal(await js(`document.querySelectorAll('.experience-row')[2].querySelector('.answer-yes').textContent`),'예 5');
+ assert.equal(await js(`document.querySelectorAll('.experience-row')[2].querySelector('.experience-label').textContent`),'질문 수나 과정이 부담스럽지 않았다');
+ assert.deepEqual(await js(`[...document.querySelectorAll('.chart-legend>span')].map(e=>e.textContent)`),['예','아니오','모르겠음']);
+ pass('consistent yes/no/unknown legend and correctly rephrased burden counts');
+ await go(3);assert.equal(await js(`!!document.querySelector('#demo-enter')&&!document.querySelector('#live-demo')`),true);pass('slide 3 prepares persistent embedded demo with explicit entry; network starts only on entry');
+ await go(6);await click('.checkpoint .screen');assert.ok(await js(`document.querySelector('.image-dialog').open`));await key('ArrowRight');assert.equal(await js(`document.querySelector('.slide').dataset.slide`),'6');await key('Escape');await eventually(()=>js(`!document.querySelector('.image-dialog').open`));pass('actual screen enlargement, Escape and modal keyboard isolation');
+ for(let n=1;n<=10;n++){await go(n);await click('#notes-toggle');assert.ok(await js(`document.querySelector('.notes-dialog').open && document.querySelector('.notes-copy').textContent.includes('핵심 메시지')`));await click('#notes-close');}
+ pass('all 10 presenter notes are available and close normally');
+ await go(1);await key('End');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='10'`));await key('Home');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='1'`));await key('ArrowRight');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='2'`));await key('PageDown');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='3'`));await key('ArrowLeft');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='2'`));await click('#next');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='3'`));await click('.pagination button:nth-child(8)');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='8'`));assert.match(await js(`document.querySelector('.page-count').textContent`),/08.*10/);pass('keyboard, buttons, pagination and current/total slide counter');
+ await js(`location.hash='#slide-999'`);await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='10'`));await js(`location.hash='#slide-0'`);await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='1'`));pass('out-of-range hashes clamp to valid slide indices');
+ await send('Emulation.setFocusEmulationEnabled',{enabled:true});await send('Page.bringToFront');
+ await click('#fullscreen');await eventually(()=>js(`!!document.fullscreenElement`));await layout(1);await key('f','KeyF');await eventually(()=>js(`!document.fullscreenElement`));
+ await key('f','KeyF');await eventually(()=>js(`!!document.fullscreenElement`));await key('f','KeyF');await eventually(()=>js(`!document.fullscreenElement`));
+ const fullscreenProbe={ok:true,method:'button and F key, focused Chromium'};pass('native fullscreen button and F shortcut enter, fit and exit');
+ for(const [width,height] of [[1600,900],[1280,720],[1920,1080],[390,844]]){
+  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
+  for(let n=1;n<=10;n++){await go(n);await layout(n);}if(width===390)await shot('mobile-overview',false);
+  pass(`${width}x${height}: all 10 slides preserve canvas ratio without overflow`);
+ }
+ for(const path of ['', 'progress/','media/1102190.jpg','media/assets-manifest.json','progress/sources.md'])assert.equal((await fetch(origin+prefix+path)).status,200,path);
+ assert.deepEqual(errors,[]);assert.deepEqual(failedRequests,[]);pass('all local production resources load with no JavaScript errors or HTTP failures');
+ await writeFile(join(artifacts,'browser-results.json'),JSON.stringify({verified_at:new Date().toISOString(),checks,errors,failedRequests,static_prefix:prefix,slide_count:10,viewports:['1680x1044','1600x900','1280x720','1920x1080','390x844'],live_deployment_checked:false,fullscreen:fullscreenProbe},null,2)+'\n');
+ process.stdout.write(`${checks.length} browser checks passed.\n`);
+}catch(e){try{await shot('failure',false);}catch{}throw e;}
+finally{
+ if(socket?.readyState===1){try{await send('Browser.close');}catch{}socket.close();}child.kill();server.closeAllConnections();await new Promise(r=>server.close(r));
+ // Exact uniquely-created temporary profile only, never a user browser profile.
+ await delay(300);await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:200}).catch(()=>{});
 }

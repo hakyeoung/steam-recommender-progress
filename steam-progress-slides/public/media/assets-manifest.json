@@ -1,0 +1,54 @@
+{
+    "created":  "2026-12-11",
+    "source_root":  "C:\\gamer_recommend\\recommender-mvp",
+    "files":  [
+                  {
+                      "file":  "start.png",
+                      "source":  "user-test-deployment-2026-12-03/browser/public-mobile-start.png",
+                      "sha256":  "e10eea3514228851cf3118d5e1819925a5964b6495d7ddeda9cee6fcd6a121bd",
+                      "kind":  "existing service UI verification capture, separate from user evaluation"
+                  },
+                  {
+                      "file":  "question.png",
+                      "source":  "candidate-policy-2026-12-01/verification/screenshots/1280-new-candidate-question.png",
+                      "sha256":  "4bf4d623e3aa2dd26450828180b2ef1c1cd155d47545ea93b0de04f78b80420e",
+                      "kind":  "existing service UI verification capture, separate from user evaluation"
+                  },
+                  {
+                      "file":  "result.png",
+                      "source":  "staged-budget-deployment-2026-12-04/browser/desktop-result-20.png",
+                      "sha256":  "cb2a741ebee8cab89672934b944d54f651e8b8230cd6bd8ab9cdd882e96fba87",
+                      "kind":  "existing service UI verification capture, separate from user evaluation"
+                  },
+                  {
+                      "file":  "feedback.png",
+                      "source":  "user-test-deployment-2026-12-03/browser/mobile-initial-feedback.png",
+                      "sha256":  "27923e34392b03c81e7807ceb9df36d355909895656b13e211f52fb7623949a6",
+                      "kind":  "existing service UI verification capture, separate from user evaluation"
+                  },
+                  {
+                      "file":  "checkpoint.png",
+                      "source":  "staged-budget-deployment-2026-12-04/browser/desktop-checkpoint-12.png",
+                      "sha256":  "2b36fcea7db1826fad8edf330b39d6d59e15bce0c5bd61228c3c564989e24d6d",
+                      "kind":  "existing service UI verification capture, separate from user evaluation"
+                  },
+                  {
+                      "file":  "1102190.jpg",
+                      "source":  "web/public/game-images/1102190.jpg",
+                      "sha256":  "b0b25cbbfc7608af4871a010fbf884ce3029b446f980a7843ac55c9e38609973",
+                      "kind":  "official Steam image used by service"
+                  },
+                  {
+                      "file":  "266510.jpg",
+                      "source":  "web/public/game-images/266510.jpg",
+                      "sha256":  "ac31989f0f6f05009a64d64d98581083a56200abec42ca5844d74a61398cd30e",
+                      "kind":  "official Steam image used by service"
+                  },
+                  {
+                      "file":  "881100.jpg",
+                      "source":  "web/public/game-images/881100.jpg",
+                      "sha256":  "87dd4c08aa3273769ca28aedd2bba1823e8dd8d576595b6a1590a300ddd9c4c0",
+                      "kind":  "official Steam image used by service"
+                  }
+              ]
+}

@@ -1,9 +1,13 @@
-# 브라우저 검증
+# 최종 발표 검증
 
-`node --test tests/search.test.mjs`는 실제 JSON에서 JavaScript 검색 결과와 Python으로 미리 계산한 순위·점수를 비교합니다.
+npm test: 4개 검증 그룹. 로컬 원본 TXT 대조, 표본·집계 단위, 이미지 해시, 10장 설명과 이전 발표 제거.
+npm run build 후 npm run test:browser: Chromium CDP 14개 검증 그룹. 저장소 하위 경로의 두 진입점, 전체10장·이미지, 긍정형 부담 문항의 대응과 예/아니오 범례, 모달, 발표 메모, 이동·번호, 해시 경계, 전체 화면, 4해상도, 자산 HTTP·JS 오류.
 
-`npm run build` 후 `node tests/browser.mjs`로 설치된 Chrome에서 검사합니다. 필요하면 `CHROME_PATH` 환경변수를 지정합니다. 추가 패키지는 없습니다. Node 22.12 이상이 필요합니다.
+tests/artifacts/browser-results.json에 실제 실행 결과와 시각 검토용 slide-01.png ~ slide-10.png, mobile-overview.png를 저장합니다.
+브라우저 검사는 독립 임시 프로필을 사용합니다. Chrome 경로는 CHROME_PATH로 지정 가능합니다.
 
-검사는 `/steam-project/` 저장소 하위 경로를 모사한 임시 HTTP 서버를 사용합니다. 보존된 독립 데모의 실제 검색·게임 전환·원문과 출처·문단 해시·누락/오탐·버전 혼합을 확인합니다. 발표는 iframe 제거, 7장의 근거 포함 결과, 전체화면·키보드·8장 데스크톱/모바일·텍스트 넘침·모바일 하단 접근을 확인합니다. 결과와 스크린샷은 `artifacts/`에 저장합니다. 이전 `06-presentation-iframe.png`는 변경 전 기록이며 현재 화면은 `06-experiment-findings.png`입니다.
+정적 발표 검사는 서비스 세션을 만들지 않습니다. 3장의 명시적 시연 진입 UI와 지속되는 iframe 컴포넌트를 검사합니다.
 
-출처 페이지를 외부 서버에서 새로 수집하거나 실제 LLM API를 호출하지 않습니다. 원문 링크의 형식과 저장된 원문 무결성을 검증하며 외부 사이트의 현재 가용성을 보장하지 않습니다.
+실제 서비스 새 구현의 검증은 `implementation/browser.mjs`로 구분합니다. 로컬 HTTPS의 네 Chrome/Edge 환경은 `implementation/evidence/local-*.json`에 기록하며, `--live` 조합의 공개 전체 검증은 `deployed-*.json`에 기록합니다. 이 도구는 변경 요청을 /presentation-demo/api/로만 허용하고 기존 운영 API의 변경 요청을 차단합니다.
+
+서버 보안·저장소 분리 8그룹은 서비스 프로젝트의 presentation-embed-2026-12-11/test.mjs에서 검사합니다. 현재 배포와 기능별 검증 결과는 DEMO_IMPLEMENTATION_REPORT.md를 참조하세요.
