@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const [dir,previous]=process.argv.slice(2),m=JSON.parse(readFileSync(join(dir,'RELEASE.json'),'utf8')),old=JSON.parse(readFileSync(join(previous,'RELEASE.json'),'utf8'));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+assert.equal(m.operating_release,'20261211-presentation-demo-v2');assert.equal(old.operating_release,'20261211-presentation-demo-v1');
+assert.deepEqual(Object.keys(m.files).sort(),Object.keys(old.files).sort());
+for(const [p,h]of Object.entries(m.files))assert.equal(sha(readFileSync(join(dir,p))),h,p);
+assert.deepEqual(Object.keys(old.files).filter(p=>old.files[p]!==m.files[p]),['recommender-mvp/web/embed-runtime.mjs']);
+assert.deepEqual(m.catalog_release,old.catalog_release);
+console.log(JSON.stringify({verified:true,only_demo_asset_transform_changed:true,root_UI_and_recommendation_logic_unchanged:true}));

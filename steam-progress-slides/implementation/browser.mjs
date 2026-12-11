@@ -10,10 +10,11 @@ import {tmpdir} from 'node:os';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const live=process.argv.includes('--live'),blocked=process.argv.includes('--blocked'),edge=process.argv.includes('--edge');
-const name=(live?'deployed':'local')+'-'+(edge?'edge':'chrome')+'-'+(blocked?'blocked':'normal');
+const steamDefault=process.argv.includes('--steam-default');
+const name=(live?'deployed':'local')+'-'+(edge?'edge':'chrome')+'-'+(blocked?'blocked':'normal')+(steamDefault?'-steam-default':'');
 const out=fileURLToPath(new URL('./evidence/',import.meta.url));await fs.mkdir(out,{recursive:true});
 const parentOrigin='https://hakyeoung.github.io',serviceOrigin='https://game-recommend.pusan.dev',prefix='/presentation-demo';
-const web='C:/gamer_recommend/local/pickle-user-test-20261211-presentation-demo-v1/recommender-mvp/web';
+const web=(process.env.PRESENTATION_TEST_RELEASE||'C:/gamer_recommend/local/pickle-user-test-20261211-presentation-demo-v1')+'/recommender-mvp/web';
 const dist=fileURLToPath(new URL('../dist/',import.meta.url));
 const profile=await fs.mkdtemp(join(tmpdir(),'presentation-'+name+'-'));
 await fs.mkdir(join(profile,'Default'));await fs.writeFile(join(profile,'Default','Preferences'),JSON.stringify({profile:{block_third_party_cookies:blocked,cookie_controls_mode:blocked?1:0},tracking_protection:{block_all_3pc_toggle_enabled:blocked}}));
@@ -69,6 +70,16 @@ try{
  await send('Network.setCookie',{name:'demo_thirdparty_control',value:'probe',url:serviceOrigin+prefix+'/',path:'/',secure:true,httpOnly:true,sameSite:'None'},parent);
  await send('Emulation.setDeviceMetricsOverride',{width:1680,height:1044,deviceScaleFactor:1,mobile:false},parent);await send('Emulation.setFocusEmulationEnabled',{enabled:true},parent);
  await send('Page.navigate',{url:parentOrigin+'/steam-recommender-progress/progress/#slide-3'},parent);await until(()=>js(parent,"!!document.querySelector('#demo-enter')"));await js(parent,"document.querySelector('#demo-enter').click()",true);await findFrame();await until(()=>js(parent,"!document.querySelector('.demo-status')"));pass('Real deck enters the origin-limited embedded service');
+ if(steamDefault){
+  const expected='https://steamcommunity.com/profiles/76561198259986725/';
+  const open=async()=>{await click('Steam 기록으로 시작하기');await wait("!![...document.querySelectorAll('button')].find(b=>b.textContent==='프로필 주소 입력하기')");await click('프로필 주소 입력하기');await wait("!!document.getElementById('steam-account')&&!document.getElementById('steam-account').disabled");};
+  await open();assert.equal(await js(frame,"document.getElementById('steam-account').value"),expected);pass('Presenter Steam profile is prefilled without paste');
+  assert.equal(traffic.some(r=>r.path.endsWith('/api/steam/import')),false);pass('Prefill does not trigger Steam account lookup');
+  await js(frame,"(()=>{const e=document.getElementById('steam-account');e.value='76561198000000000';e.dispatchEvent(new Event('input',{bubbles:true}));})()");await click('공개 설정 안내');await click('프로필 주소 입력하기');await wait("!!document.getElementById('steam-account')&&!document.getElementById('steam-account').disabled");assert.equal(await js(frame,"document.getElementById('steam-account').value"),'76561198000000000');pass('Presenter may edit the value and return without it being overwritten');
+  await js(frame,'location.reload()');await findFrame();await open();assert.equal(await js(frame,"document.getElementById('steam-account').value"),expected);pass('Fresh iframe load restores the requested default');
+  await js(frame,"document.getElementById('steam-account').scrollIntoView({block:'center'})");const shot=await send('Page.captureScreenshot',{format:'png'},parent);await fs.writeFile(join(out,name+'.png'),Buffer.from(shot.data,'base64'));
+  assert.equal(errors.length,0,errors.join('\n'));await fs.writeFile(join(out,name+'.json'),JSON.stringify({passed:true,browser:browserVersion,scope:live?'public deployed iframe':'local HTTPS new release',checks,default_profile:expected,automatic_lookup:false,production_mutations:0,traffic,errors},null,2)+'\n');
+ }else{
  // Probe request headers contain an ordinary SameSite=None cookie only when unblocked.
  controlSent=null;await js(frame,`fetch('/api/study/config',{headers:{'X-Cookie-Control-Probe':'1'}}).then(r=>r.json())`);await until(()=>controlSent!==null);protection={requestedBlocked:blocked,ordinaryThirdPartyCookieSent:controlSent};assert.equal(controlSent,!blocked,'Effective third-party cookie setting');pass(blocked?'Third-party blocking proved by rejected unpartitioned control cookie':'Normal cookie environment proved by unpartitioned control cookie');
  await js(frame,"document.getElementById('study-consent').click()");await click('바로 추천 시작');await wait("!!document.querySelector('.choices button:not(:disabled)')");pass('New recommendation and consent use demo APIs');
@@ -100,6 +111,7 @@ try{
  const badTarget=await send('Target.createTarget',{url:'about:blank'}),bad=await until(()=>targetSessions.get(badTarget.targetId));await initializers.get(bad);await send('Page.navigate',{url:'https://example.org/'},bad);await until(()=>js(bad,"document.readyState==='complete'"));const count=cspErrors.length;await js(bad,`(()=>{const f=document.createElement('iframe');f.src='${serviceOrigin}${prefix}/';document.body.append(f)})()`);await until(()=>cspErrors.length>count);pass('Unauthorized parent is rejected by demo frame-ancestors');await send('Target.closeTarget',{targetId:badTarget.targetId});
  assert.equal(errors.length,0,errors.join('\n'));assert(!traffic.some(x=>!['GET','HEAD'].includes(x.method)&&!x.path.startsWith(prefix+'/api/')));
  const report={passed:true,mode:live?'actual deployed deck and service':'new route implementation on private HTTPS server; exact hostname and real cookie transport; ephemeral pinned test certificate',browser:browserVersion,protection,checks,video:videoObservation,answers:result.count,result_received:true,cookies,traffic,errors,cspErrors,production_mutations:0,fixture:data??null};await fs.writeFile(join(out,name+'.json'),JSON.stringify(report,null,2)+'\n');
+ }
  console.log(name+': COMPLETE');
 }catch(e){await fs.writeFile(join(out,name+'-failure.json'),JSON.stringify({error:e.message,checks,cookies,browserVersion,protection,video:videoObservation,errors,traffic,cspErrors},null,2));try{if(parent){const shot=await send('Page.captureScreenshot',{format:'png'},parent);await fs.writeFile(join(out,name+'-failure.png'),Buffer.from(shot.data,'base64'));}}catch{}throw e;}
 finally{if(socket?.readyState===1){try{await send('Browser.close');}catch{}socket.close();}child.kill();if(server){server.closeAllConnections();await new Promise(r=>server.close(r));}await fs.rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:200}).catch(()=>{});}

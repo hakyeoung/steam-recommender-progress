@@ -126,3 +126,17 @@ sudo sh /home/ubuntu/presentation-demo-upload-20261211-v1/rollback.sh
 - 영상 재생 버튼을 클릭하고 실제 스피커·음량·네트워크를 확인.
 - 시연 종료 후 다음 장 이동과 복귀가 되는지 확인.
 - 현재 관리자 설치·공개 전체 시연 검증은 완료됐습니다. 발표 직전에 실제 장비와 최신 네트워크 상태를 확인합니다.
+
+## Steam 프로필 기본값 후속 변경
+
+발표 시 복사·붙여넣기 없이 진행하도록 시연용 Steam 프로필 입력란의 기본값을 `https://steamcommunity.com/profiles/76561198259986725/`로 지정했습니다. 일반 운영 UI의 빈 입력란과 추천 정책·특징 데이터는 유지합니다.
+
+- 변경 후보: `20261211-presentation-demo-v2`. 기존 파일 중 `web/embed-runtime.mjs`의 시연용 자산 변환만 변경합니다.
+- `SteamSelection`의 초기값과 clear 이후 기본값만 시연 경로에서 지정합니다. 사용자가 입력한 값은 화면 재진입 시 유지하고 새 로드·초기화에서는 요청한 기본값으로 복구합니다.
+- 프로필 주소를 자동 조회하거나 추천 세션을 자동 생성하지 않습니다. 기존 ‘게임 기록 가져오기’ 버튼으로 조회합니다.
+- 로컬 HTTPS 실제 iframe에서 기본값 표시·수정값 유지·재로드 기본값 복구·자동 조회 없음 확인 완료. [검증 결과](implementation/evidence/local-chrome-normal-steam-default.json).
+- 서버 업로드와 체크섬·릴리스 검증 완료. 관리자 설치 명령 실행 후 공개 입력란을 검증할 예정입니다.
+
+```powershell
+ssh -t -i "C:\Users\이학영\.ssh\pickle-vm484-kdy1.pem" vm484-kdy1@ssh.pcl.kr "sudo sh /home/ubuntu/presentation-demo-upload-20261211-v2/install-steam-default.sh"
+```
