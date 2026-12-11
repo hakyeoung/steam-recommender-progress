@@ -10,10 +10,10 @@
 | 로컬 환경 검증 | 완료 | 서버 8그룹, 발표자료 정적 4그룹·브라우저 14그룹 |
 | 격리 환경 검증 | 완료 | 새 구현을 로컬 HTTPS에서 Chrome·Edge 각각 일반/서드파티 쿠키 차단으로 전체 흐름 검증 |
 | 운영 서비스 배포 | 완료 | 사용자가 관리자 설치 명령 실행. 공개 HTTPS 전용 경로와 운영 root 보호 확인 |
-| 발표자료 배포 | 준비 중 | 기존 main → GitHub Pages 절차 사용 |
-| 실제 배포된 웹슬라이드 전체 시연 | 미검증 | 서비스 관리자 설치와 Pages 반영 후에만 완료 판정 |
+| 발표자료 배포 | 완료 | 커밋 778f0d1 · 기존 Actions 48705998542 성공. root·/progress/ 공개 10장 검사 통과 |
+| 실제 배포된 웹슬라이드 전체 시연 | 완료 | 실제 공개 웹슬라이드와 서비스로 Chrome/Edge 일반·3PC 차단 4환경 각각 14단계 통과 |
 
-화면 표시만으로 완료 판정하지 않습니다. 위 마지막 단계가 통과해야 최종 목표를 달성한 것입니다.
+실제 추천 시작부터 최종 결과·이유·피드백·초기화까지 공개 환경에서 검증했으므로 최종 목표를 달성했습니다. [완료 상태 증거](implementation/evidence/completion-summary.json)를 함께 보관했습니다.
 
 ## 서비스 변경
 
@@ -48,7 +48,7 @@
 
 시연 피드백은 별도 UserStudy의 synthetic 기록이며 운영 연구 내보내기 경로에 포함되지 않습니다. 시연 초기화는 시연 쿠키와 해당 브라우저 키만 회수하고 서버의 운영 자료를 변경·삭제하지 않습니다. 시연 서버 정리도 시연 루트만 사용합니다. 운영의 Host·Origin·Fetch-Metadata·CSRF·질문 계약 검사와 보관 정책은 유지합니다. 공개 시연 생성은 시간당 30개로 제한하며 기존 운영 제한은 유지합니다.
 
-서버 8그룹 검사에서 시연 생성·동의·조회·초기화 후 운영 검사용 데이터 파일 전체의 목록과 SHA256가 그대로임을 확인했습니다. 실제 운영 데이터에 대한 동일성 검사는 관리자 설치 시 기존 배포의 읽기 전용 복구 검증기가 수행합니다. 현재 작업에서 운영 사용자 세션·평가에 변경 요청을 보내지 않았습니다.
+서버 8그룹 검사에서 시연 생성·동의·조회·초기화 후 운영 검사용 데이터 파일 전체의 목록과 SHA256가 그대로임을 확인했습니다. 관리자 설치 시 기존 배포의 읽기 전용 복구 검증기가 실제 운영 자료 전체의 목록·바이트 보존과 기존 세션 복구 결과 동일성을 확인했고 통과했습니다. [설치 결과](implementation/evidence/deployment-result.json)와 [복구·보존 검사](implementation/evidence/restoration-summary.json)를 보관했습니다. 현재 작업에서 운영 사용자 세션·평가에 변경 요청을 보내지 않았습니다.
 
 ## 슬라이드 변경과 발표 방법
 
@@ -75,13 +75,13 @@
 | iframe 새로고침·슬라이드 복귀·키 충돌 방지 | 통과 | 통과 | 통과 | 통과 |
 | 분할 쿠키·운영 삽입 차단·다른 부모 차단 | 통과 | 통과 | 통과 | 통과 |
 
-서드파티 차단 환경은 플래그 설정만으로 판정하지 않았습니다. 실제 HTTPS 요청에서 일반 SameSite=None 대조 쿠키가 전송되지 않고 시연용 Partitioned 쿠키는 전송·복구됨을 확인했습니다. 일반 환경에서는 대조 쿠키 전송을 확인했습니다. 세션 비밀은 보고서에 저장하지 않았습니다. 영상 검증은 실제 재생 상태·진행 시간·오디오 디코딩·음소거 해제를 확인했으며 사람의 청취 평가는 포함하지 않습니다.
+서드파티 차단 환경은 플래그 설정만으로 판정하지 않았습니다. 실제 HTTPS 요청에서 일반 SameSite=None 대조 쿠키가 전송되지 않고 시연용 Partitioned 쿠키는 전송·복구됨을 확인했습니다. 일반 환경에서는 대조 쿠키 전송을 확인했습니다. 세션 비밀은 보고서에 저장하지 않았습니다. 영상 검증은 각 환경의 대표 영상에서 실제 재생 상태·진행 시간·오디오 디코딩·음소거 해제를 확인했습니다. 모든 영상과 HLS 분기를 전수 재생하거나 사람이 실제 스피커로 청취한 검사는 포함하지 않습니다. 운영 HLS 플레이어 파일은 공개 응답 SHA256가 기존 릴리스와 일치합니다.
 
 증거: [Chrome 일반](implementation/evidence/local-chrome-normal.json), [Chrome 차단](implementation/evidence/local-chrome-blocked.json), [Edge 일반](implementation/evidence/local-edge-normal.json), [Edge 차단](implementation/evidence/local-edge-blocked.json). 각 파일은 브라우저 버전·단계·영상 상태·쿠키 속성·요청 경로를 포함합니다.
 
 이는 새 구현의 격리 검증입니다. 학교 PC 정책, 모든 쿠키 차단, 확장 기능, Safari·Firefox, CDN 장애, 사람의 실제 오디오 출력은 별도 확인이 필요합니다. 로컬 HTTPS 검사 전용 임시 인증서·DNS 매핑·루프백 접근 예외는 운영 코드나 공개 배포에 포함되지 않습니다.
 
-## 관리자 설치와 실제 배포 검증
+## 관리자 설치와 복구 절차
 
 서버 업로드: `/home/ubuntu/presentation-demo-upload-20261211-v1/`. 체크섬과 셸 문법, 업로드한 릴리스의 전체 파일 검증을 완료했습니다. 사용자가 관리자 인증 후 설치를 완료했습니다. 기존 production 데이터의 읽기 전용 복구 검사와 바이트 보존 검사가 통과했습니다.
 
@@ -99,7 +99,25 @@ ssh -t -i "C:\Users\이학영\.ssh\pickle-vm484-kdy1.pem" vm484-kdy1@ssh.pcl.kr 
 sudo sh /home/ubuntu/presentation-demo-upload-20261211-v1/rollback.sh
 ```
 
-설치 후 공개 `/presentation-demo/` 응답, root CSP, 기존 30게임 API, 기존 app.js 해시, 실제 웹슬라이드 전체 흐름을 다시 검증해야 합니다. Chrome/Edge 일반·차단 검사는 `node implementation/browser.mjs --live`에 `--blocked`, `--edge` 조합을 사용합니다. 실제 배포 검사에는 로컬 HTTPS 가로채기나 쿠키 속성 대체를 사용하지 않습니다.
+## 실제 공개 배포 검증 완료
+
+- 서비스 릴리스: `20261211-presentation-demo-v1`. 사용자가 관리자 설치 명령을 실행했고 서버 active·공개 HTTPS 200·출처 제한을 확인했습니다.
+- 발표 기능 커밋: `778f0d1e778fb23101cf75c8fdf32e12b57bf183`. [기존 Pages 배포 성공](https://github.com/hakyeoung/steam-recommender-progress/actions/runs/48705998542).
+- 기존 root와 /progress/ 모두 같은 최신 시연 구현을 사용합니다. 공개 10장·화면 크기·단축키·메모·예/아니오 표기·공식 이미지 검사가 14그룹 통과했습니다.
+- 실제 공개 웹슬라이드 안에서 아래 네 환경의 전체 시연을 각각 완료했습니다. 로컬 서버·응답 교체·인증서 예외·DNS 매핑은 사용하지 않았습니다.
+
+| 공개 환경 | 전체 14단계 | 최종 추천 | 피드백·초기화 | 일반 대조 쿠키 |
+|---|---|---|---|---|
+| Chrome 159.0.8154.58 일반 | 통과 | 16문항·결과·추천 이유 확인 | 통과 | 전송 확인 |
+| Chrome 159.0.8154.58 3PC 차단 | 통과 | 16문항·결과·추천 이유 확인 | 통과 | 차단 확인 |
+| Edge 158.0.4370.61 일반 | 통과 | 16문항·결과·추천 이유 확인 | 통과 | 전송 확인 |
+| Edge 158.0.4370.61 3PC 차단 | 통과 | 16문항·결과·추천 이유 확인 | 통과 | 차단 확인 |
+
+각 환경에서 실제 영상·오디오 디코딩, 12→16 추가 질문, iframe 새로고침 복구, 시연 종료·다른 장·복귀, 키 충돌 방지, 같은 결과의 피드백 저장, 새 독립 시연 시작을 확인했습니다. 운영 root의 iframe 차단과 허용하지 않은 부모의 시연 삽입 차단을 실제 브라우저 CSP 오류로 확인했습니다. 모든 환경에서 JS 오류 0건이며 운영 API에 변경 요청을 보내지 않았습니다. 별도 임시 브라우저 프로필의 실제 Chrome/Edge 엔진을 headless로 검사했습니다.
+
+증거: [Chrome 일반](implementation/evidence/deployed-chrome-normal.json), [Chrome 차단](implementation/evidence/deployed-chrome-blocked.json), [Edge 일반](implementation/evidence/deployed-edge-normal.json), [Edge 차단](implementation/evidence/deployed-edge-blocked.json), [공개 자산 해시](implementation/evidence/deployed-assets.json), [HTTP 헤더](implementation/evidence/deployment-headers.json).
+
+재현 명령은 `node implementation/browser.mjs --live`에 `--blocked`, `--edge`를 조합합니다. 운영 요청 제한에 부담을 주지 않도록 API를 순서대로 진행합니다.
 
 ## 발표 전 확인
 
@@ -107,4 +125,4 @@ sudo sh /home/ubuntu/presentation-demo-upload-20261211-v1/rollback.sh
 - 학교 발표 PC의 Chrome/Edge에서 추천 시작·12문항 추가 선택·결과·초기화를 직접 확인.
 - 영상 재생 버튼을 클릭하고 실제 스피커·음량·네트워크를 확인.
 - 시연 종료 후 다음 장 이동과 복귀가 되는지 확인.
-- 관리자 설치 및 공개 전체 시연 검증이 완료되기 전에는 배포 완료로 취급하지 않음.
+- 현재 관리자 설치·공개 전체 시연 검증은 완료됐습니다. 발표 직전에 실제 장비와 최신 네트워크 상태를 확인합니다.

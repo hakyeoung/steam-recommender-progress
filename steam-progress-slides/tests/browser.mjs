@@ -22,7 +22,8 @@ const server=createServer(async(req,res)=>{
  }catch{failedRequests.push(req.url);res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin=`http://127.0.0.1:${server.address().port}`,profile=await mkdtemp(join(tmpdir(),'final-slides-browser-'));
+const deployed=process.argv.includes('--live');
+const origin=deployed?'https://hakyeoung.github.io':`http://127.0.0.1:${server.address().port}`,profile=await mkdtemp(join(tmpdir(),'final-slides-browser-'));
 const browser=process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const child=spawn(browser,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
 let socket,id=0,lastError; let browserLog=''; child.stderr.on('data', c=>{browserLog+=c;}); child.on('exit',(code)=>{if(code)lastError=new Error('Browser exit '+code+': '+browserLog.slice(-2000));});const pending=new Map();
@@ -86,7 +87,7 @@ try{
  }
  for(const path of ['', 'progress/','media/1102190.jpg','media/assets-manifest.json','progress/sources.md'])assert.equal((await fetch(origin+prefix+path)).status,200,path);
  assert.deepEqual(errors,[]);assert.deepEqual(failedRequests,[]);pass('all local production resources load with no JavaScript errors or HTTP failures');
- await writeFile(join(artifacts,'browser-results.json'),JSON.stringify({verified_at:new Date().toISOString(),checks,errors,failedRequests,static_prefix:prefix,slide_count:10,viewports:['1680x1044','1600x900','1280x720','1920x1080','390x844'],live_deployment_checked:false,fullscreen:fullscreenProbe},null,2)+'\n');
+ await writeFile(join(artifacts,'browser-results.json'),JSON.stringify({verified_at:new Date().toISOString(),checks,errors,failedRequests,static_prefix:prefix,slide_count:10,viewports:['1680x1044','1600x900','1280x720','1920x1080','390x844'],live_deployment_checked:deployed,fullscreen:fullscreenProbe},null,2)+'\n');
  process.stdout.write(`${checks.length} browser checks passed.\n`);
 }catch(e){try{await shot('failure',false);}catch{}throw e;}
 finally{

@@ -33,6 +33,8 @@ const child=spawn(binary,['--headless=new','--disable-gpu','--no-first-run','--n
 let socket,id=0,log='',parent,frame,controlSent=null;child.stderr.on('data',c=>log+=c);child.on('error',e=>log+=e.message);
 const pending=new Map(),targetSessions=new Map(),initializers=new Map(),errors=[],traffic=[],cspErrors=[],checks=[];
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
+let apiQueue=Promise.resolve(),nextApiAt=0;
+const paceAPI=()=>{const job=apiQueue.then(async()=>{await delay(Math.max(0,nextApiAt-Date.now()));nextApiAt=Date.now()+700;});apiQueue=job.catch(()=>{});return job;};
 async function until(fn,ms=25000){const end=Date.now()+ms;let last;while(Date.now()<end){try{const r=await fn();if(r)return r;}catch(e){last=e;}await delay(80);}throw Error('Timeout '+(last?.message||fn.toString()));}
 function send(method,params={},sessionId){return new Promise((resolve,reject)=>{const n=++id,t=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},25000);pending.set(n,{resolve,reject,t});socket.send(JSON.stringify({id:n,method,params,...(sessionId?{sessionId}:{})}));});}
 async function js(sid,expression,userGesture=false){const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture},sid);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
@@ -40,6 +42,7 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'
 async function request(sid,p){
  const url=new URL(p.request.url);
  if(url.origin===serviceOrigin){
+  if(live&&url.pathname.includes('/api/'))await paceAPI();
   if(url.pathname==='/api/study/config'&&p.request.headers['X-Cookie-Control-Probe']==='1'){await send('Fetch.continueRequest',{requestId:p.requestId},sid);return;}
   if(!['GET','HEAD'].includes(p.request.method)&&!url.pathname.startsWith(prefix+'/api/')){errors.push('Blocked production mutation: '+url.pathname);await send('Fetch.failRequest',{requestId:p.requestId,errorReason:'BlockedByClient'},sid);return;}
   traffic.push({method:p.request.method,path:url.pathname});

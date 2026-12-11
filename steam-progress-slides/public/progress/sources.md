@@ -9,7 +9,7 @@
 | 슬라이드 | 출처 | 표본과 해석 |
 |---|---|---|
 | 1~2 | 운영 배포 보고서, adaptive-supported-b.mjs, question-planner-v2.mjs, web/question-presentation.mjs, 운영 overrides/service.mjs·app.js | 30게임, 적응형 질문, 추천 이유·우려. 과거 실험과 미채택 정책은 제외 |
-| 3 | 실제 운영 서비스 https://game-recommend.pusan.dev/ | 새 탭에서 직접 시연. 내부 삽입은 서비스의 frame-ancestors 정책으로 금지 |
+| 3 | 실제 서비스 https://game-recommend.pusan.dev/presentation-demo/ | 발표 origin만 허용하는 iframe에서 실제 추천 로직·UI를 조작. 시연 기록은 synthetic 저장소로 분리 |
 | 4 | 전체-이용-집계-2026-12-11.txt | 08:33 KST 저장소 마지막 상태. 전체 정책 33/31/26/14/8세션. 고유 인원·전환 퍼널 아님 |
 | 5 | 피드백-정리-2026-12-11.txt §3 | 08:09:59 KST 평가 스냅샷. 현재 정책 피드백 7세션. 부담 문항 방향 반대 |
 | 6 | 같은 정리 §7, 운영 배포 보고서 §3 | 현재 정책 동의 평가 기록 중 결과 확정 9세션. 12문항 5/16문항 4/20문항 0. 중앙값 133초/평균149초/범위60~342초 |
@@ -19,7 +19,7 @@
 | 10 | 같은 정리 §2~8, 현재 구현 | 탐색적 평가. 개선 효과·정확도 일반화 불가. 후보 누락 미평가 |
 
 현재 정책: supported-first-b/1. 현재 데이터 릴리스: development-thirty-enriched-v1.
-원 프로젝트는 C:/gamer_recommend/recommender-mvp 이며 읽기 전용으로 참고했다.
+원 프로젝트는 C:/gamer_recommend/recommender-mvp 이다. presentation-embed-2026-12-11/에 시연 전용 경로를 구현했으며 추천 정책·게임 특징·기존 UI 바이트를 유지했다.
 현재 운영 반영 근거: staged-budget-deployment-2026-12-04/REPORT.md 및 overrides/.
 배포 보고서의 출시 당시 ‘동의 평가 0건’은 12월 4일 시점이다. 최신 사용자 평가 수치는 지정된 12월 11일 두 원본 집계를 우선했다.
 개인정보·원본 세션·실험용 가상 응답·독립 검증 게임 데이터는 발표에 포함하지 않았다.

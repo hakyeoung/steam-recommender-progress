@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-11T03:28:19.530Z",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "path": "/presentation-demo/",
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors https://hakyeoung.github.io; base-uri 'none'; form-action 'self'",
+      "xfo": null
+    },
+    {
+      "path": "/api/activity-anchors",
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+      "xfo": null,
+      "games": 30
+    },
+    {
+      "path": "/presentation-demo/api/study/config",
+      "status": 200,
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://video.fastly.steamstatic.com; img-src 'self' https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com; media-src https://cdn.akamai.steamstatic.com https://video.fastly.steamstatic.com blob:; frame-src 'none'; frame-ancestors https://hakyeoung.github.io; base-uri 'none'; form-action 'self'",
+      "xfo": null
+    }
+  ]
+}

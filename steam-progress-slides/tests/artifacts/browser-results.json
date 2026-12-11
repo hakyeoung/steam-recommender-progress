@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-11T03:17:25.505Z",
+  "verified_at": "2026-12-11T03:29:40.288Z",
   "checks": [
     "root/: all 10 slides fit, requested caveats removed, only Steam image credits remain",
     "progress/: all 10 slides fit, requested caveats removed, only Steam image credits remain",
@@ -27,7 +27,7 @@
     "1920x1080",
     "390x844"
   ],
-  "live_deployment_checked": false,
+  "live_deployment_checked": true,
   "fullscreen": {
     "ok": true,
     "method": "button and F key, focused Chromium"

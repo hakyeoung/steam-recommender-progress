@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-11T03:36:06.298145+00:00",
+  "code_implementation": "complete",
+  "local_validation": "complete",
+  "isolated_validation": "complete",
+  "service_deployment": "complete",
+  "slides_deployment": "complete",
+  "deployed_full_flow_validation": "complete",
+  "operating_release": "20261211-presentation-demo-v1",
+  "presentation_commit": "778f0d1e778fb23101cf75c8fdf32e12b57bf183",
+  "pages_workflow_run": 48705998542,
+  "existing_urls_preserved": true,
+  "deployed_slide_checks": 14,
+  "browser_full_flow": {
+    "deployed-chrome-normal": {
+      "passed": true,
+      "browser": "Chrome/159.0.8154.58",
+      "checks": 14,
+      "answers": 16,
+      "production_mutations": 0,
+      "third_party_cookie_control": {
+        "requestedBlocked": false,
+        "ordinaryThirdPartyCookieSent": true
+      },
+      "evidence": "deployed-chrome-normal.json"
+    },
+    "deployed-chrome-blocked": {
+      "passed": true,
+      "browser": "Chrome/159.0.8154.58",
+      "checks": 14,
+      "answers": 16,
+      "production_mutations": 0,
+      "third_party_cookie_control": {
+        "requestedBlocked": true,
+        "ordinaryThirdPartyCookieSent": false
+      },
+      "evidence": "deployed-chrome-blocked.json"
+    },
+    "deployed-edge-normal": {
+      "passed": true,
+      "browser": "Edg/158.0.4370.61",
+      "checks": 14,
+      "answers": 16,
+      "production_mutations": 0,
+      "third_party_cookie_control": {
+        "requestedBlocked": false,
+        "ordinaryThirdPartyCookieSent": true
+      },
+      "evidence": "deployed-edge-normal.json"
+    },
+    "deployed-edge-blocked": {
+      "passed": true,
+      "browser": "Edg/158.0.4370.61",
+      "checks": 14,
+      "answers": 16,
+      "production_mutations": 0,
+      "third_party_cookie_control": {
+        "requestedBlocked": true,
+        "ordinaryThirdPartyCookieSent": false
+      },
+      "evidence": "deployed-edge-blocked.json"
+    }
+  },
+  "production_records_mutated_by_tests": 0,
+  "limitations": [
+    "Installed Chrome/Edge were tested with clean headless profiles; school policies/extensions still need venue preflight",
+    "Representative video audio decoding tested, not every media item/HLS branch or physical speaker output"
+  ]
+}

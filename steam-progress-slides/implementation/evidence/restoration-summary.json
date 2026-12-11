@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "data_files_checked": 147,
+  "existing_sessions_restored": 32,
+  "inactive_records": 1,
+  "session_contracts": {
+    "pilot-web/1": 3,
+    "pilot-web/2": 29
+  },
+  "media_snapshots_checked": 275,
+  "nonempty_video_snapshots_checked": 160,
+  "finalized_state_records": 25,
+  "pending_question_state_records": 7,
+  "study_data_files_checked": 15,
+  "existing_results_feedback_and_snapshot_bytes_preserved": true,
+  "read_only": true,
+  "no_retroactive_mapping": true,
+  "no_Steam_API": true,
+  "holdout_overlap": "not_checked"
+}

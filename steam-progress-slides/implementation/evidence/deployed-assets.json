@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-11T03:31:14.488Z",
+  "checks": [
+    {
+      "file": "server.mjs",
+      "expected": "26a41b40f703484c93873464a0c2ea2db6ea26f2b6408a50c3d6c4bcc909700f"
+    },
+    {
+      "file": "embed-runtime.mjs",
+      "expected": "cd6fd1bc94090341c71dba1d1cb782876b78511d8469dcbda31bc4901ab14426"
+    },
+    {
+      "file": "dist/app.js",
+      "expected": "c1a7736f943c76d7059c58562ca3711f44b59f75cea650af12246e5327ab68e5"
+    },
+    {
+      "file": "dist/segment-player.mjs",
+      "expected": "ab392a30ea3f53cbc322845e0002910557f7af1a3ca598e0056afff9d711c6a2"
+    }
+  ],
+  "rows": [
+    {
+      "path": "/app.js",
+      "status": 200,
+      "sha256": "c1a7736f943c76d7059c58562ca3711f44b59f75cea650af12246e5327ab68e5",
+      "preserved": true
+    },
+    {
+      "path": "/segment-player.mjs",
+      "status": 200,
+      "sha256": "ab392a30ea3f53cbc322845e0002910557f7af1a3ca598e0056afff9d711c6a2",
+      "preserved": true
+    },
+    {
+      "path": "/vendor/hls-1.7.3.mjs",
+      "status": 200,
+      "sha256": "11e668e41247b44b5807a10264f36e2edd9eaaa681167c46c9a681bd3757059b",
+      "preserved": true
+    },
+    {
+      "path": "slides/",
+      "status": 200,
+      "assets": [
+        "./assets/index-Cb0XHCV2.js",
+        "./assets/index-Djpa4t0c.css"
+      ]
+    },
+    {
+      "path": "slides/progress/",
+      "status": 200,
+      "assets": [
+        "../assets/index-Cb0XHCV2.js",
+        "../assets/index-Djpa4t0c.css"
+      ]
+    }
+  ],
+  "both_entries_use_same_demo_implementation": true
+}

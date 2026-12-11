@@ -68,7 +68,7 @@ Vite base는 계속 ./입니다. 빌드에서 루트 HTML과 /progress/index.htm
 - https://hakyeoung.github.io/steam-recommender-progress/
 - https://hakyeoung.github.io/steam-recommender-progress/progress/
 
-배포는 기존 main 브랜치와 GitHub Actions → GitHub Pages 절차를 사용합니다. 서비스 배포는 별도 관리자 인증이 필요합니다. 현재 단계와 설치·복구 명령은 [시연 구현 및 배포 보고](DEMO_IMPLEMENTATION_REPORT.md)를 확인하세요.
+배포는 기존 main 브랜치와 GitHub Actions → GitHub Pages 절차를 사용합니다. 서비스 배포는 별도 관리자 인증이 필요합니다. 서비스와 발표자료의 배포 및 공개 4환경 전체 시연 검증을 완료했습니다. 결과와 설치·복구 명령은 [시연 구현 및 배포 보고](DEMO_IMPLEMENTATION_REPORT.md)를 확인하세요.
 이전 발표 정적 페이지·스타일·검색 데모와 과거 캡처는 정리했으며 Git 이력에 남습니다. /demo/는 최종 발표에서 사용하지 않아 제거했습니다.
 
 ## 시연 구현 검증

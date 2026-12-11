@@ -4,7 +4,7 @@
 
 - 기존 발표 주소: https://hakyeoung.github.io/steam-recommender-progress/
 - 기존 진행 발표 주소: https://hakyeoung.github.io/steam-recommender-progress/progress/
-- 두 주소는 다음 기존 Pages 배포가 성공하면 같은 최종 발표를 제공합니다.
+- 두 주소에 같은 최종 발표를 배포했으며, 3장의 실제 iframe 시연을 공개 환경에서 검증했습니다.
 - [실행·검증·배포 안내](steam-progress-slides/README.md)
 - [슬라이드별 발표자 설명](steam-progress-slides/PRESENTER_NOTES.md)
 - [최종 작업 보고](steam-progress-slides/FINAL_REPORT.md)

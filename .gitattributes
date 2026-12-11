@@ -1,2 +1,5 @@
 # Preserve the exact bytes of the audited demo snapshot on Windows and Linux.
 steam-progress-slides/public/demo/** -text
+
+steam-progress-slides/implementation/service/*.sh text eol=lf
+steam-progress-slides/implementation/service/*.conf text eol=lf
