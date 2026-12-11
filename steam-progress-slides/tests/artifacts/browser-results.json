@@ -1,10 +1,10 @@
 {
-  "verified_at": "2026-12-11T04:52:37.726Z",
+  "verified_at": "2026-12-11T05:01:43.115Z",
   "checks": [
     "root/: all 10 slides fit, requested caveats removed, only Steam image credits remain",
     "progress/: all 10 slides fit, requested caveats removed, only Steam image credits remain",
     "consistent yes/no/unknown legend and correctly rephrased burden counts",
-    "sample definitions distinguish 8 total feedback, 7 current feedback and 9 completed sessions; experience directly precedes free-text feedback",
+    "all evaluation slides share the seven-session cohort; 4/3 question budgets and recalculated time agree; experience directly precedes free-text feedback",
     "slide 3 prepares persistent embedded demo with explicit entry; network starts only on entry",
     "actual screen enlargement, Escape and modal keyboard isolation",
     "all 10 presenter notes are available and close normally",

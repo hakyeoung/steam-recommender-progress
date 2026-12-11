@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile, access} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {usage, usageDisplay, experienceSource, experience, liveServiceUrl, budgets, elapsed, gameRatings, discoveries, feedbackThemes, policy} from '../src/data.mjs';
+import {usage, usageDisplay, experienceSource, experience, liveServiceUrl, budgets, elapsed, gameRatings, discoveries, feedbackThemes, policy, feedbackCohort} from '../src/data.mjs';
 const root = new URL('../',import.meta.url), publicRoot = new URL('../public/',import.meta.url);
 const read = async path => (await readFile(new URL(path,root),'utf8')).replace(/^\uFEFF/,'');
 const usageFile = new URL('../../전체-이용-집계-2026-12-11.txt',import.meta.url);
@@ -19,13 +19,22 @@ test('source snapshots agree with every displayed measurement and quotation', {s
  assert.match(feedback,/현재 정책만: 15건 중 관심 있음6 \/ 확신 없음7 \/ 이미 알고 있거나 해봄2 \/ 관심 없음0/);
  assert.deepEqual(gameRatings.map(x=>x.value),[6,7,2,0]);
  assert.match(feedback,/12문항 단계에서 종료5 \/ 16문항 단계에서 종료4 \/ 20문항 단계 종료0/);
- assert.deepEqual(budgets,[[12,5],[16,4],[20,0]]);
+ const index=feedback.split('9. 세션별 색인')[1].split('10. 제출된')[0];
+ const cohort=[...index.matchAll(/^S\d+ \| [^|]+ \| supported-first-b\/1 \| 예 \| 제출 \| (\d+) \| (\d+) \|/gm)];
+ assert.equal(cohort.length,7);assert.deepEqual(budgets,[12,16,20].map(n=>[n,cohort.filter(r=>Number(r[2])===n).length]));
  assert.match(feedback,/중앙값2분13초, 평균2분29초, 범위1분00초~5분42초/);
- assert.deepEqual(elapsed,{median:133,mean:149,min:60,max:342});
+ assert.deepEqual(elapsed,{median:147,mean:164,min:76,max:342});
+ const privateExport='C:/gamer_recommend/local/feedback-review-2026-12-11/feedback-8b9aVk.json';
+ if(existsSync(privateExport)){
+  const bytes=await readFile(privateExport);assert.equal(createHash('sha256').update(bytes).digest('hex'),feedbackCohort.source_sha256);
+  const rows=JSON.parse(bytes).records.filter(r=>r.policy?.id===policy&&r.consent?.accepted&&!r.synthetic&&(r.initial||r.after));assert.equal(rows.length,7);
+  const times=rows.map(r=>r.duration_ms).sort((a,b)=>a-b);
+  assert.deepEqual(elapsed,{median:Math.round(times[3]/1000),mean:Math.round(times.reduce((a,b)=>a+b,0)/7/1000),min:Math.round(times[0]/1000),max:Math.round(times.at(-1)/1000)});
+ }
  for(const {quote} of feedbackThemes)assert.ok(feedback.includes(quote),quote);
  assert.match(feedback,/Monster Train\(S03\), Hand of Fate\(S10\), Noita\(S10\)/);
 });
-test('populations and sample counts remain distinct',()=>{
+test('all evaluation exhibits use the same seven feedback sessions',()=>{
  assert.equal(policy,'supported-first-b/1');
  assert.ok(experience.every(x=>x.yes+x.no+x.unknown===7));
  assert.equal(experience.filter(x=>x.rephrase).length,1);
@@ -33,7 +42,7 @@ test('populations and sample counts remain distinct',()=>{
  assert.equal(experience[2].label,'질문 수나 과정이 부담스럽지 않았다');
  assert.deepEqual(usageDisplay.map(x=>x[1]),[31,26,14,8]);
  assert.equal(liveServiceUrl,'https://game-recommend.pusan.dev/');
- assert.equal(budgets.reduce((s,x)=>s+x[1],0),9);
+ assert.equal(feedbackCohort.sessions,7);assert.equal(budgets.reduce((s,x)=>s+x[1],0),7);
  assert.equal(gameRatings.reduce((s,x)=>s+x.value,0),15);
  assert.equal(discoveries.length,3);assert.equal(new Set(discoveries.map(x=>x.session)).size,2);
 });
