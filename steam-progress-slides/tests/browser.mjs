@@ -59,19 +59,22 @@ try{
   for(let n=1;n<=10;n++){
     await go(n);await js(`Promise.all([...document.querySelectorAll('.slide img')].map(i=>i.decode()))`);await layout(n);
     assert.doesNotMatch(await js(`document.querySelector('.slide').innerText`),/출처:|재이용|운영 점검|고유 이용자|전체 방문자|서버에 남은|저장된 세션|긍정적 경험|개선 신호|\?{2,}/);
-    assert.equal(await js(`document.querySelector('.slide-source>span').textContent`),n===1||n===8?'이미지: 공식 Steam':'');
+    assert.equal(await js(`document.querySelector('.slide-source>span').textContent`),n===1||n===7?'이미지: 공식 Steam':'');
     if(entry==='progress/')await shot(`slide-${String(n).padStart(2,'0')}`);
   }
   pass(`${entry||'root/'}: all 10 slides fit, requested caveats removed, only Steam image credits remain`);
  }
- await go(5);
+ await go(8);
  assert.deepEqual(await js(`[...document.querySelectorAll('.experience-row')].map(r=>[...r.querySelectorAll('.stack>div')].map(x=>x.textContent.trim()))`),[['예 6','아니오 1'],['예 3','아니오 1','모르겠음 3'],['예 5','아니오 1','모르겠음 1'],['예 5','모르겠음 2']]);
  assert.equal(await js(`document.querySelectorAll('.experience-row')[2].querySelector('.answer-yes').textContent`),'예 5');
  assert.equal(await js(`document.querySelectorAll('.experience-row')[2].querySelector('.experience-label').textContent`),'질문 수나 과정이 부담스럽지 않았다');
  assert.deepEqual(await js(`[...document.querySelectorAll('.chart-legend>span')].map(e=>e.textContent)`),['예','아니오','모르겠음']);
  pass('consistent yes/no/unknown legend and correctly rephrased burden counts');
+ await go(4);assert.match(await js(`document.querySelector('.cohort-summary').innerText`),/동의 14 = 현재 13 \+ 이전 1/);assert.match(await js(`document.querySelector('.cohort-summary').innerText`),/피드백 8 = 현재 7 \+ 이전 1/);
+ await go(5);assert.match(await js(`document.querySelector('.slide-heading>p').textContent`),/동의 13세션 중 추천 결과 확정 9세션/);assert.match(await js(`document.querySelector('.chart-caption').textContent`),/9세션 = 피드백 제출 7 \+ 미제출 2/);
+ await go(8);assert.match(await js(`document.querySelector('.slide-heading>p').textContent`),/전체 피드백 8세션 중 현재 추천 방식 7세션/);await go(9);assert.match(await js(`document.querySelector('.eyebrow').textContent`),/피드백 분석/);pass('sample definitions distinguish 8 total feedback, 7 current feedback and 9 completed sessions; experience directly precedes free-text feedback');
  await go(3);assert.equal(await js(`!!document.querySelector('#demo-enter')&&!document.querySelector('#live-demo')`),true);pass('slide 3 prepares persistent embedded demo with explicit entry; network starts only on entry');
- await go(6);await click('.checkpoint .screen');assert.ok(await js(`document.querySelector('.image-dialog').open`));await key('ArrowRight');assert.equal(await js(`document.querySelector('.slide').dataset.slide`),'6');await key('Escape');await eventually(()=>js(`!document.querySelector('.image-dialog').open`));pass('actual screen enlargement, Escape and modal keyboard isolation');
+ await go(5);await click('.checkpoint .screen');assert.ok(await js(`document.querySelector('.image-dialog').open`));await key('ArrowRight');assert.equal(await js(`document.querySelector('.slide').dataset.slide`),'5');await key('Escape');await eventually(()=>js(`!document.querySelector('.image-dialog').open`));pass('actual screen enlargement, Escape and modal keyboard isolation');
  for(let n=1;n<=10;n++){await go(n);await click('#notes-toggle');assert.ok(await js(`document.querySelector('.notes-dialog').open && document.querySelector('.notes-copy').textContent.includes('핵심 메시지')`));await click('#notes-close');}
  pass('all 10 presenter notes are available and close normally');
  await go(1);await key('End');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='10'`));await key('Home');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='1'`));await key('ArrowRight');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='2'`));await key('PageDown');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='3'`));await key('ArrowLeft');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='2'`));await click('#next');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='3'`));await click('.pagination button:nth-child(8)');await eventually(()=>js(`document.querySelector('.slide').dataset.slide==='8'`));assert.match(await js(`document.querySelector('.page-count').textContent`),/08.*10/);pass('keyboard, buttons, pagination and current/total slide counter');
